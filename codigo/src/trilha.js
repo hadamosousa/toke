@@ -11,8 +11,8 @@ const livre = s => {
   const i = STEPS.indexOf(s);
   return isDone(s) || !i || isDone(STEPS[i - 1]) || (ECO.pagou(s.m) && STEPS[i - 1].m !== s.m) || !!DB.meio[s.id] || !!(DB.cards[s.id] || []).length;
 };
-/* unidade que ainda não chegou a vez: nada nela está aberto */
-const futura = m => !STEPS.some(s => s.m === m && livre(s));
+/* unidade que ainda não chegou a vez: a primeira lição está fechada, mesmo que outra tenha sido aberta por um link */
+const futura = m => !livre(STEPS.find(s => s.m === m));
 /* o que a missão ainda pode render */
 const vale = s => (isDone(s) ? 0 : s.q ? s.m.quiz.length * 25 : 30 + s.l.cards.filter((_, k) => !(DB.cards[s.id] || []).includes(k)).length * 10);
 const un = s => COURSE.indexOf(s.m) + 1;
@@ -51,7 +51,7 @@ function vTrail() {
         h('span.av', { html: avatarEu() }),
         h('span', h('b', DB.name), h('span', 'Nível ' + L0.t))
       ),
-      h('span.pill.fire', { title: 'Dias seguidos' }, h('span', { html: I.flame }), String(streak()), h('span.sr', 'dias seguidos')),
+      streak() > 0 && h('span.pill.fire', { title: 'Dias seguidos' }, h('span', { html: I.flame }), String(streak()), h('span.sr', 'dias seguidos')),
       h('button.pill.pts', { title: 'Energias: abrir a loja', onclick: loja }, h('span', { html: I.bolt }), nf(ECO.saldo()), h('span.sr', 'energias, abrir a loja'))
     ),
     h(
@@ -66,13 +66,13 @@ function vTrail() {
             ? `Você parou ${meia.onde}. Está tudo como você deixou.`
             : n
               ? first
-                ? '“' + n.t + '” leva uns cinco minutos, e você já mexe em um modelo no primeiro cartão.'
+                ? '“' + n.t + '” leva uns cinco minutos. São duas páginas curtas de leitura, e depois você ensina uma máquina a separar frutas.'
                 : n.q
                   ? (n.m.quiz.length > 1 ? 'Duas perguntas' : 'Uma pergunta') + ' para fechar a unidade ' + un(n) + '.'
                   : n.l.s
               : 'Revise o que quiser. Seu cartão de conclusão está no perfil.'
         ),
-        h('span.btn.go', n ? (first && !meia ? 'Começar' : 'Continuar') : 'Ver meu cartão')
+        h('span.btn.go', n ? (first && !meia ? 'Começar' : 'Continuar') : 'Ver meu cartão de conclusão')
       ),
       h('div', { html: toke(n ? 'feliz' : 'festa', 'bob') })
     ),
@@ -280,7 +280,7 @@ function vTrail() {
         h(
           'div.box',
           h('h3', 'Precisa de algo pronto?'),
-          h('p.note', { style: { marginBottom: '12px' } }, `${RES.length} prompts, skills e plugins esperam por você.`),
+          h('p.note', { style: { marginBottom: '12px' } }, `${RES.length} recursos prontos para copiar e colar na sua IA.`),
           h('button.btn.sm', { onclick: () => go('recursos') }, 'Abrir recursos')
         )
       )
@@ -318,6 +318,7 @@ function vTrail() {
 /* ---------- Missão bloqueada ---------- */
 /* Quem não quer esperar abre a unidade com energias. A ordem dentro dela continua valendo */
 function abreAntes(m) {
+  $$('.toast').forEach(e => e.remove());
   const n = COURSE.indexOf(m) + 1,
     falta = ECO.PRECO_UNIDADE - ECO.saldo(),
     a = nextStep();
@@ -336,6 +337,9 @@ function abreAntes(m) {
               disabled: falta > 0,
               onclick: () => {
                 if (!ECO.abreUnidade(m)) return;
+                /* o botão Continuar passa a apontar para ela */
+                DB.ult = m.lessons[0].id;
+                save();
                 S.win();
                 close();
                 render();
@@ -382,6 +386,7 @@ function cartaoNo(s, no, trilho) {
   }
   S.tick();
   const ok = isDone(s),
+    pul = ok && !s.q ? s.l.cards.filter((_, k) => !(DB.cards[s.id] || []).includes(k)).length : 0,
     v = vale(s),
     meio = DB.meio[s.id],
     bau = ECO.BAUS.find(b => b.depois === s.id && ECO.estado(b) === 'fechado'),
@@ -396,6 +401,7 @@ function cartaoNo(s, no, trilho) {
       h('p', s.q ? `${s.m.quiz.length === 1 ? 'Uma pergunta' : 'Duas perguntas'} sobre o que você acabou de ver.` : s.l.s),
       h(
         'div.row',
+        pul > 0 && h('span.pill.pts', h('span', { html: I.bolt }), h('span', `${pul} ${pul === 1 ? 'cartão pulado' : 'cartões pulados'}, até ${pul * 10} energias`)),
         ok ? h('span.pill.feito', h('span', { html: I.check }), 'Concluída') : h('span.pill.pts', h('span', { html: I.bolt }), h('span', `até ${v} energias`)),
         bau && h('span.pill', `+ ${bau.n}`)
       ),

@@ -40,6 +40,9 @@ const preparo = ({ db, turbo, semente, chave }) => {
     window.setTimeout = (f, t = 0, ...a) => st(f, t / turbo, ...a);
     window.setInterval = (f, t = 0, ...a) => si(f, Math.max(1, t / turbo), ...a);
     performance.now = () => now() * turbo;
+    /* a hora dos toques acompanha, senão dois toques com pausa parecem um toque duplo */
+    const ts = Object.getOwnPropertyDescriptor(Event.prototype, 'timeStamp').get;
+    Object.defineProperty(Event.prototype, 'timeStamp', { configurable: true, get() { return ts.call(this) * turbo; } });
     window.requestAnimationFrame = f => raf(t => f(t * turbo));
   }
 };

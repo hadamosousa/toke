@@ -3,12 +3,13 @@
 const gravaVisual = (av, look) => {
   DB.av = av;
   DB.look = look;
+  DB.perf = carimbo(DB.perf);
   save();
 };
 /* fundos têm nome de cor ou de lugar; fora da aba deles, o nome precisa dizer o que é */
 const nomeDe = id => (ACS.POR[id].lugar === 'fun' && !/^Fundo/.test(ACS.POR[id].n) ? 'Fundo ' + ACS.POR[id].n.toLowerCase() : ACS.POR[id].n);
 const equipa = id => {
-  veste({ look: ECO.veste(id) });
+  veste({ look: ECO.veste(id), perf: carimbo(DB.perf) });
   save();
 };
 /* miniatura de uma peça no personagem, desenhada na fila do VIVO */
@@ -143,6 +144,7 @@ function loja() {
       const paga = () => {
         const s = ECO.saldo();
         conta(n, era, s);
+        calm() || bolsa.animate([{ transform: 'none' }, { transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
         era = s;
       };
       /* Baú Surpresa */
@@ -153,7 +155,7 @@ function loja() {
           pode = ECO.saldo() >= p;
         cxS.replaceChildren(
           h('img', { src: RETRATOS.bau.neural[l ? 0 : 1], alt: '' }),
-          h('div', h('h3', 'Baú Surpresa'), h('p.note', l ? `Sorteia uma das ${l} peças da loja que você ainda não tem, com a mesma chance para cada uma. Custa três quartos do preço médio delas.` : 'Você já tem tudo o que a loja vende.')),
+          h('div', h('h3', 'Baú Surpresa'), h('p.note', l ? `Sorteia uma das ${l} peças da loja que você ainda não tem, com a mesma chance para cada uma. Sai mais barato do que a média delas.` : 'Você já tem tudo o que a loja vende.')),
           l
             ? h(
                 'button.btn.sm' + (pode ? '.go' : ''),

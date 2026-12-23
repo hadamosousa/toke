@@ -73,3 +73,17 @@ Projeto em JavaScript puro, concatenado por `python3 tools/build.py` em `dist/to
 
 - `src/cursos.js` guarda a lista, mostrada na aba Fontes (`#cursos`). Só entra curso com aula e comprovante gratuitos na página oficial. Ao revisar, abra cada link e atualize `CURSOS_EM`.
 - Ficaram fora, em dezembro de 2026: Generative AI for Everyone e Building AI (certificado pago), cinco cursos da Cognitive Class sem certificado, cursos do Google Skills (a página não diz que o selo é gratuito), e FGV, Santander, NVIDIA, Cisco, OpenAI Academy e Sebrae, que não deu para conferir. Da Enap, três cursos presos a produtos antigos (GPT-3, Bing Chat) e os programas sem inscrição aberta.
+
+## Estado: duas abas, dois aparelhos e apagar
+
+- `vida` muda ao apagar tudo: a aba com `vida` menor recarrega, e o progresso velho não volta. `perf`, `ideaEm` e `meio[id].em` dizem qual versão é a mais recente. Todos usam `carimbo()`, que só anda para a frente, porque o relógio do aparelho pode estar errado.
+- Restaurar um código soma os progressos e mantém o nome e o visual de quem já estava no aparelho. Num aparelho vazio, o código traz tudo.
+- `inteiro()` limpa o registro: campo de tipo errado, energias negativas ou absurdas. Registro ilegível vai para `toke:v1:quebrado` antes de ser substituído.
+- O segundo toque em até 350 ms, no mesmo lugar, não aciona um botão que apareceu sob o dedo (`batida`, em app.js).
+
+## Acabamento
+
+- `src/acabamento.css` vem por último de propósito. Nas folhas, o título e o X ficam fixos no alto.
+- A régua (`range()`) desenha a bola e o preenchimento, com o campo nativo transparente por cima. O cabeçalho reserva a largura do maior valor (`data-maior`), para não mudar de altura no meio do arraste.
+- O build recusa nome repetido entre arquivos: tudo divide um escopo só.
+- Na interface, a divisão do curso se chama unidade. "Módulo" só aparece no código e em cursos de fora.

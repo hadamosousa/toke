@@ -46,7 +46,12 @@ const ECO = (() => {
   const tem = id => !id || PADRAO.has(id) || DB.inv.includes(id);
   const raro = id => (PADRAO.has(id) ? 'Inicial' : DE[id] ? DE[id].r : LOJA[id] <= 60 ? 'Comum' : LOJA[id] <= 100 ? 'Raro' : 'Épico');
   const soma = l => l.reduce((a, b) => a + (+b || 0), 0);
-  const saldo = () => Math.max(0, DB.xp + soma(BAUS.filter(b => DB.baus[b.id]).map(b => b.bonus)) - soma(Object.values(DB.compras)));
+  const conta = () => DB.xp + soma(BAUS.filter(b => DB.baus[b.id]).map(b => b.bonus)) - soma(Object.values(DB.compras));
+  const saldo = () => Math.max(0, conta());
+  /* dois aparelhos gastaram as mesmas energias: ninguém fica devendo, e as peças continuam */
+  const perdoa = novas => {
+    for (const i of novas) if (conta() < 0) DB.compras[i] = Math.max(1, DB.compras[i] + conta());
+  };
   /* onde se consegue uma peça bloqueada */
   const origem = id => (DE[id] ? { bau: DE[id], t: `${DE[id].n} (Unidade ${DE[id].u})` } : { preco: LOJA[id], t: LOJA[id] + ' energias' });
   const feita = id => (id.endsWith('-quiz') ? !!DB.quiz[id.slice(0, -5)] : !!DB.done[id]);
@@ -100,5 +105,5 @@ const ECO = (() => {
     Object.values(DB.look || {}).forEach(id => id && ACS.POR[id] && !PADRAO.has(id) && guardaPeca(id));
   };
   ajeita();
-  return { PADRAO, TIPO, BAUS, LOJA, tem, raro, saldo, origem, estado, abre, compra, PRECO_UNIDADE, pagou, abreUnidade, faltam, precoSurpresa, surpresa, veste, ajeita, feita };
+  return { PADRAO, TIPO, BAUS, LOJA, tem, raro, saldo, perdoa, origem, estado, abre, compra, PRECO_UNIDADE, pagou, abreUnidade, faltam, precoSurpresa, surpresa, veste, ajeita, feita };
 })();

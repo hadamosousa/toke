@@ -303,12 +303,22 @@ W.deck = (el, d, done) => {
       done();
     }
   };
+  /* um toque duplo responde uma carta só */
+  const toca = s => e => {
+    const l = $$('.btn', row);
+    if (l[0]._fora) return;
+    go(s);
+    if (!e.isTrusted) return;
+    /* _fora: a memória da missão também não anota este toque */
+    l.forEach(x => (x._fora = true));
+    setTimeout(() => l.forEach(x => (x._fora = false)), 320);
+  };
   const row = h(
     'div.row',
     { style: { justifyContent: 'space-between', flexWrap: 'nowrap' } },
-    h('button.btn.sm', { onclick: () => go('L') }, d.L),
+    h('button.btn.sm', { onclick: toca('L') }, d.L),
     n,
-    h('button.btn.sm', { onclick: () => go('R') }, d.R)
+    h('button.btn.sm', { onclick: toca('R') }, d.R)
   );
   dk._volta = s => go(s);
   for (let k = 0; k <= Math.min(2, N); k++) mk(k);
@@ -442,6 +452,7 @@ W.wipe = (el, d, done) => {
     d.foot && h('p.note', { html: d.foot })
   );
   say();
+  falta(done, 'Falta ver os dois lados por inteiro');
 };
 
 /* Régua com paradas */
@@ -923,7 +934,9 @@ W.pairs = (el, d, done, miss) => {
   el.append(g, f);
 };
 W.mcq = (el, d, done, miss) => {
-  const f = fb(d.start || 'A explicação da sua escolha aparece aqui.');
+  const f = fb(d.start || 'A explicação da sua escolha aparece aqui.'),
+    /* a explicação nasce abaixo das opções: traz para a tela */
+    mostra = () => QUIETO || requestAnimationFrame(() => f.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }));
   if (d.top) el.append(h('div', { html: d.top }));
   const l = h('div.stack');
   d.o.forEach(([t, ok, why]) => {
@@ -935,6 +948,7 @@ W.mcq = (el, d, done, miss) => {
         b.classList.add('y');
         S.ok();
         f.say(why, 'y');
+        mostra();
         done();
       } else {
         b._d = true;
@@ -942,6 +956,7 @@ W.mcq = (el, d, done, miss) => {
         S.no();
         miss();
         f.say(why, 'n');
+        mostra();
       }
     };
     l.append(b);

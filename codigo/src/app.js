@@ -17,7 +17,9 @@ const nextStep = () => STEPS.find(s => !isDone(s));
 /* o que o botão Continuar oferece: quem abriu uma unidade com energias segue nela até o fim */
 const seguinte = () => {
   const a = STEPS.find(s => s.id === DB.ult);
-  return (a && ECO.pagou(a.m) && STEPS.find(s => s.m === a.m && !isDone(s))) || nextStep();
+  const x = a && STEPS.find(s => s.m === a.m && !isDone(s)),
+    v = x && STEPS[STEPS.indexOf(x) - 1];
+  return x && (ECO.pagou(a.m) || (v && isDone(v))) ? x : nextStep();
 };
 /* missão deixada pela metade: a última aberta que ainda não foi concluída, com a posição em que parou */
 const parada = () => {
@@ -118,16 +120,26 @@ function shell() {
 let cur = '',
   drawn = '';
 /* O que a trilha mostra: se nada disso mudou, ela não precisa ser refeita ao fechar uma lição */
-const stamp = () => JSON.stringify([DB.ult, (DB.meio[DB.ult] || {}).k, DB.done, DB.quiz, DB.xp, DB.name, DB.av, DB.look, DB.baus, DB.compras, DB.days]);
+const stamp = () => JSON.stringify([DB.ult, (DB.meio[DB.ult] || {}).k, DB.done, DB.quiz, DB.xp, DB.name, DB.av, DB.look, DB.baus, DB.compras, DB.days, today()]);
+/* a pílula da aba acesa desliza de uma para outra; no computador as abas ficam em coluna e cada uma se pinta */
+const pilula = h('i.pilula', { 'aria-hidden': 'true' });
+const marcaAba = () => {
+  const a = $('[aria-current]', nav);
+  if (!a || !a.offsetWidth) return;
+  pilula.isConnected || nav.append(pilula);
+  Object.assign(pilula.style, { width: a.offsetWidth + 'px', height: a.offsetHeight + 'px', transform: `translate(${a.offsetLeft}px,${a.offsetTop}px)` });
+};
+addEventListener('resize', marcaAba);
 function render(r = route(), from) {
   const step = STEPS.find(s => s.id === r),
-    tab = step ? cur || 'trilha' : TABS.some(t => t[0] === r) || FORA[r] ? r : 'trilha',
+    tab = step ? cur || 'trilha' : TABS.some(t => t[0] === r) || Object.hasOwn(FORA, r) ? r : 'trilha',
     old = overlay,
     redo = tab !== cur || (!old && !step) || (!step && drawn !== stamp());
   showing = r;
   if (!step) above = false;
   LAYERS.slice().forEach(l => l.shut());
   if (redo) {
+    const mudou = cur && cur !== tab;
     if (cur) scrolls[cur] = main.scrollTop;
     cur = tab;
     drawn = stamp();
@@ -144,6 +156,10 @@ function render(r = route(), from) {
       TR.mede();
       main.scrollTop = scrolls[tab] || 0;
     }
+    marcaAba();
+    /* na trilha não: qualquer transparência nela repinta o caminho inteiro */
+    if (mudou && tab !== 'trilha' && !calm() && main.firstElementChild)
+      main.firstElementChild.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)' });
   }
   main.inert = nav.inert = !!step;
   app.classList.toggle('coberta', !!step);
@@ -162,6 +178,8 @@ function render(r = route(), from) {
   document.title = step ? step.t + ' | Toke: aprenda IA do zero' : 'Toke: aprenda IA do zero';
 }
 addEventListener('hashchange', () => route() !== showing && render());
+/* de volta ao aplicativo: outro dia, ou outra aba andou */
+document.addEventListener('visibilitychange', () => document.hidden || !DB.name || overlay || LAYERS.length || $('.onb') || drawn === stamp() || render());
 
 /* ---------- Passagem entre a trilha e a lição ---------- */
 const inView = e => {
@@ -187,7 +205,7 @@ function frames(o, src) {
     s0 = r.width / W,
     v = veil || h('div.veu', { 'aria-hidden': 'true' }),
     svg = src.matches('.k') && src.querySelector('svg');
-  v.style.background = cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor;
+  v.style.background = `${cs.backgroundImage === 'none' ? '' : cs.backgroundImage + ' '}${cs.backgroundColor}`;
   v.style.color = cs.color;
   v.replaceChildren();
   if (svg) {
@@ -308,6 +326,22 @@ addEventListener('keydown', e => {
 /* ---------- Lição ---------- */
 /* Um toque duplo é um pedido só: o segundo, no mesmo lugar, não atravessa a tela que acabou de chegar */
 let turned = -1e9;
+/* Vale também entre telas: o segundo toque, no mesmo lugar, não aciona o botão que apareceu sob o dedo */
+let batida = null;
+addEventListener(
+  'click',
+  e => {
+    if (!e.isTrusted || !e.detail || !e.target.closest) return;
+    const el = e.target.closest('button,a,summary,[role=button]'),
+      b = batida;
+    if (b && el !== b.el && e.timeStamp - b.t < 350 && Math.hypot(e.clientX - b.x, e.clientY - b.y) < 24) {
+      e.preventDefault();
+      return e.stopImmediatePropagation();
+    }
+    batida = el && { el, t: e.timeStamp, x: e.clientX, y: e.clientY };
+  },
+  true
+);
 /* Páginas lado a lado, em uma posição só. Botão, seta do teclado e dedo mudam o mesmo número, então um assume do outro no meio.
    make(k, corpo) monta a página k e devolve { enter } (rodapé, progresso e foco), ou null se ela não existe. */
 function player(total, { label, make, first = 0 }) {
@@ -462,6 +496,18 @@ function player(total, { label, make, first = 0 }) {
         k = e.type === 'pointerup' ? clamp(Math.round(g.x - project(vx, 0.992) / wd), ui.at - 1, ui.at + 1) : ui.at;
       if (k === ui.at || k < ui.min || k > ui.max || !ui.show(k, { v })) run(v);
     }
+  });
+  /* a peça usada pode sumir ou deixar de aceitar foco: o teclado continua no palco, não no começo da página */
+  let tinha = null;
+  ['click', 'keydown'].forEach(t => {
+    view.addEventListener(t, () => (tinha = document.activeElement), true);
+    view.addEventListener(t, () => {
+      const a = document.activeElement,
+        st = tinha && tinha !== document.body && a === document.body && P.get(ui.at) && $('.stage', P.get(ui.at).el);
+      if (!st) return;
+      st.tabIndex = -1;
+      st.focus({ preventScroll: true });
+    });
   });
   o.ui = ui;
   return ui;
@@ -630,7 +676,7 @@ function openLesson(l, start) {
         cena(o.id) || h('div.cena', { 'aria-hidden': 'true', html: toke(mod ? 'feliz' : 'pensa') }),
         h(
           'div.txt',
-          mod && h('p.cap', `Módulo ${COURSE.indexOf(o) + 1}`),
+          mod && h('p.cap', `Unidade ${COURSE.indexOf(o) + 1}`),
           h2,
           o.abre.map(x => h('p', { html: rich(x) }))
         )
@@ -639,7 +685,7 @@ function openLesson(l, start) {
     return {
       enter() {
         enter(k, h2);
-        ui.main(mod ? 'Abrir o módulo' : 'Começar', 'go', () => ui.show(k + 1));
+        ui.main(mod ? 'Abrir a unidade' : 'Começar', 'go', () => ui.show(k + 1));
       }
     };
   };
@@ -693,7 +739,7 @@ function openLesson(l, start) {
         fresh,
         step: STEPS.find(s => s.id === l.id),
         h: 'Lição concluída',
-        p: `“${l.t}” entrou na sua bagagem.`,
+        p: fresh ? `“${l.t}” entrou na sua bagagem.` : `Você reviu “${l.t}”.`,
         pts: fresh ? 30 + seen.length * 10 : 0
       });
     };
@@ -711,10 +757,15 @@ const hop = (e, d = 30) =>
   spring({ from: -d, to: 0, damp: 0.52, resp: 0.42, on: y => (e.style.transform = y ? `translateY(${y}px)` : '') });
 /* Três tamanhos de comemoração: lição discreta, módulo maior, curso inteiro memorável */
 function finish(ui, { b0, fresh, step, h: t, p, pts }) {
+  /* rever também é praticar */
+  const hj = today();
+  DB.days.includes(hj) || DB.days.push(hj);
   DB.best = Math.max(DB.best || 0, streak());
   save();
   const nb = BADGES.filter(b => b[3]() && !b0.includes(b[0])),
-    nx = STEPS[STEPS.indexOf(step) + 1],
+    ix = STEPS.indexOf(step) + 1,
+    /* quem acabou de concluir vai para a próxima que falta; ao fechar uma unidade aberta com energias, volta ao caminho */
+    nx = fresh ? (!(step.q && ECO.pagou(step.m)) && STEPS.slice(ix).find(s => !isDone(s))) || nextStep() : STEPS[ix],
     all = !nextStep(),
     m = step.m,
     st = STEPS.filter(s => s.m === m),
@@ -832,7 +883,7 @@ function finish(ui, { b0, fresh, step, h: t, p, pts }) {
         'div.fin.t' + size,
         top,
         h2,
-        h('p', p),
+        h('p', size === 3 ? `${DB.name}, você fez as 29 lições e as 6 avaliações. Seu cartão de conclusão está pronto.` : p),
         h(
           'div.row',
           { style: { justifyContent: 'center' } },
@@ -848,7 +899,7 @@ function finish(ui, { b0, fresh, step, h: t, p, pts }) {
                 const b = e.currentTarget;
                 abreBau(bau, () => {
                   b.disabled = true;
-                  $('span', b).lastChild.textContent = 'Aberto. As peças estão no seu inventário.';
+                  $('span', b).lastChild.textContent = 'Aberto. Para trocar o visual, vá ao Perfil.';
                 });
               }
             },
@@ -862,7 +913,7 @@ function finish(ui, { b0, fresh, step, h: t, p, pts }) {
             { style: { width: 'min(100%,340px)', gridTemplateColumns: '48px 1fr', textAlign: 'left', alignItems: 'center' } },
             h('span', { html: L[b[2]], style: { gridRow: '1/3' } }),
             h('b', 'Conquista: ' + b[0]),
-            h('span', b[1])
+            h('span', 'Guardada no seu Perfil')
           )
         ),
         h('button.btn.sm.ghost', { onclick: () => go('trilha') }, 'Voltar à trilha'),
@@ -874,8 +925,8 @@ function finish(ui, { b0, fresh, step, h: t, p, pts }) {
         ui.lock = true;
         ui.back.style.visibility = 'hidden';
         ui.hint.textContent = '';
-        ui.main(all ? 'Ver meu cartão' : nx ? (nx.q ? 'Fazer a avaliação' : 'Próxima lição') : 'Voltar à trilha', 'go', () =>
-          go(all ? 'perfil' : nx ? nx.id : 'trilha')
+        ui.main(all && fresh ? 'Ver meu cartão de conclusão' : nx ? (nx.q ? 'Fazer a avaliação' : 'Próxima lição') : 'Voltar à trilha', 'go', () =>
+          go(all && fresh ? 'perfil' : nx ? nx.id : 'trilha')
         );
         h2.focus({ preventScroll: true });
         pts && countUp(n, pts);
@@ -935,9 +986,9 @@ function openQuiz(m) {
       if (ui.at !== i) return;
       ui.back.style.visibility = 'hidden';
       ui.prog(i + fin, !fin);
-      ui.hint.textContent = fin ? 'Respondida. Leia o porquê acima.' : Q.length > 1 ? `Pergunta ${i + 1} de ${Q.length}` : 'Uma pergunta';
+      ui.hint.textContent = fin ? 'Respondida. Leia o porquê antes de seguir.' : Q.length > 1 ? `Pergunta ${i + 1} de ${Q.length}` : 'Uma pergunta';
       if (fin)
-        ui.main(i < Q.length - 1 ? 'Próxima pergunta' : 'Fechar o módulo', 'go', () =>
+        ui.main(i < Q.length - 1 ? 'Próxima pergunta' : 'Concluir a unidade', 'go', () =>
           i < Q.length - 1 ? ui.show(i + 1) : end()
         );
       else ui.main('Responder depois', 'ghost', () => go('trilha'));
@@ -975,7 +1026,7 @@ function openQuiz(m) {
     const b0 = got(),
       old = DB.quiz[m.id],
       fresh = !old;
-    DB.quiz[m.id] = { best: old ? Math.min(old.best, miss) : miss, on: today() };
+    DB.quiz[m.id] = { best: old ? Math.min(old.best, miss) : miss, on: old ? old.on : today() };
     const pts = fresh ? Math.max(20, Q.length * 25 - miss * 5) : 0;
     if (fresh) gain(pts);
     delete DB.meio[QID];
@@ -985,7 +1036,7 @@ function openQuiz(m) {
       b0,
       fresh,
       step: STEPS.find(s => s.id === m.id + '-quiz'),
-      h: 'Unidade fechada',
+      h: 'Unidade concluída',
       p: miss
         ? `Você resolveu tudo, com ${miss} ${miss === 1 ? 'tropeço' : 'tropeços'} no caminho. Errar e entender conta como estudo.`
         : 'Você acertou tudo de primeira.',
@@ -1006,7 +1057,7 @@ const RC = { prompt: '#6DB3FF', skill: '#01CFB5', plugin: '#FFC649' };
 function vRes() {
   const inp = h('input', {
       type: 'search',
-      placeholder: 'Buscar recurso',
+      placeholder: innerWidth < 380 ? 'Buscar' : 'Buscar recurso',
       'aria-label': 'Buscar recurso',
       autocomplete: 'off',
       enterkeyhint: 'search'
@@ -1188,7 +1239,8 @@ const resCard = r =>
     h('button.btn.sm', { 'aria-label': 'Copiar ' + r.t, onclick: () => useRes(r) }, h('span', { html: I.copy }), 'Copiar')
   );
 async function useRes(r) {
-  const ok = await copyText(r.c);
+  const ok = await copyText(r.c),
+    b0 = got();
   S.ok();
   if (ok && !DB.copied.includes(r.id)) {
     DB.copied.push(r.id);
@@ -1252,7 +1304,13 @@ async function useRes(r) {
         h('button.btn.go', { style: { width: '100%' }, onclick: () => close() }, 'Entendi')
       );
     },
-    { label: 'Como usar: ' + r.t }
+    {
+      label: 'Como usar: ' + r.t,
+      fim: () => {
+        const c = got().find(x => !b0.includes(x));
+        c && toast('Conquista: ' + c);
+      }
+    }
   );
 }
 
@@ -1302,7 +1360,7 @@ function vSrc() {
         h(
           'details.group',
           { open: i === 0 },
-          h('summary', `${i + 1}. ${m.t}`, h('span', m.lessons.length * 2 + ' fontes')),
+          h('summary', `${i + 1}. ${m.t}`, h('span', m.lessons.reduce((n, l) => n + SRC[l.id].length, 0) + ' fontes')),
           h(
             'div.in',
             m.lessons.map(l => [h('h3', l.t), srcList(l.id)])
@@ -1327,20 +1385,21 @@ function editMe() {
       i.value = DB.name;
       const f = h('p.note', { 'aria-live': 'polite' });
       const ok = () => {
-        const v = i.value.trim();
+        const v = i.value.replace(/[\u200B\u2060\uFEFF]/g, '').trim();
         if (!v) {
           f.textContent = 'Escreva um nome para continuar.';
           i.focus();
           return;
         }
         DB.name = v;
+        DB.perf = carimbo(DB.perf);
         veste(est.valor());
         save();
         close();
         toast('Perfil atualizado');
       };
       i.onkeydown = e => {
-        if (e.key === 'Enter' && !e.isComposing) ok();
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) ok();
       };
       box.append(
         h('h2', 'Editar perfil'),
@@ -1402,7 +1461,7 @@ function vMe() {
             'p',
             { style: { color: '#3F5B8C' } },
             'Concluído em ' +
-              new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) +
+              new Date([...Object.values(DB.done), ...Object.values(DB.quiz).map(q => q.on)].sort().pop() + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) +
               '. Registro pessoal, sem valor de certificado. Guarde com uma captura de tela.'
           )
         ),
@@ -1435,6 +1494,7 @@ function vMe() {
         'div.stack',
         sw('Sons e vibração', 'Um toque curto ao acertar, errar e concluir', DB.sound, v => {
           DB.sound = v;
+          DB.perf = carimbo(DB.perf);
           save();
           S.ok();
         }),
@@ -1453,8 +1513,10 @@ function vMe() {
 }
 const enc = () => btoa(unescape(encodeURIComponent(JSON.stringify(DB)))),
   dec = s => {
+    /* um código de verdade tem poucos milhares de letras; gigante, ele enche o armazenamento */
+    if (s.length > 3e5) throw 0;
     const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/\s/g, '')))));
-    if (!o || typeof o.name !== 'string' || typeof o.done !== 'object' || !Array.isArray(o.days) || !Array.isArray(o.copied))
+    if (!o || typeof o.name !== 'string' || !o.done || typeof o.done !== 'object' || !Array.isArray(o.days) || !Array.isArray(o.copied))
       throw 0;
     return o;
   };
@@ -1472,7 +1534,7 @@ function backup() {
         h(
           'div.stack',
           { style: { gap: '14px', marginTop: '10px' } },
-          h('p', 'Copie o código aqui e cole nesta mesma tela, no outro aparelho.'),
+          h('p', 'Copie o código aqui e cole nesta mesma tela, no outro aparelho. O progresso dos dois se soma, e o nome e o visual daqui continuam.'),
           h(
             'button.btn',
             {
@@ -1498,13 +1560,20 @@ function backup() {
             {
               onclick: () => {
                 try {
-                  DB = Object.assign(structuredClone(BLANK), dec(a.value));
+                  const d = inteiro(dec(a.value)),
+                    soma = peso(DB) > 0;
+                  if (soma) {
+                    const { name, av, look, sound, perf } = DB;
+                    junta(d);
+                    Object.assign(DB, { name, av, look, sound, perf });
+                  }
+                  else DB = Object.assign(d, { vida: DB.vida });
                   DB.av = clamp(+DB.av || 0, 0, AV.length - 1);
                   ECO.ajeita();
                   save();
                   close();
                   render();
-                  toast('Progresso restaurado');
+                  toast(soma ? 'Progresso somado ao deste aparelho' : 'Progresso restaurado');
                 } catch (_) {
                   f.textContent = 'Esse código não está completo. Copie de novo no outro aparelho.';
                 }
@@ -1533,7 +1602,7 @@ function reset() {
             {
               style: { background: '#FFD5E3', boxShadow: '0 4px 0 #D07A9C' },
               onclick: () => {
-                DB = structuredClone(BLANK);
+                DB = Object.assign(structuredClone(BLANK), { vida: carimbo(DB.vida) });
                 try {
                   localStorage.removeItem(RETRATO_KEY);
                 } catch (_) {}
@@ -1569,7 +1638,7 @@ function onboard(again, from) {
   const names = [
     'Anthropic',
     'OpenAI',
-    'Google DeepMind',
+    innerWidth < 380 ? 'DeepMind' : 'Google DeepMind',
     'MIT',
     'Stanford HAI',
     'Adobe',
@@ -1688,7 +1757,7 @@ function onboard(again, from) {
     page(
       rs,
       'E leva ferramentas prontas',
-      'Na Central de Recursos há prompts, skills e plugins. Toque em Copiar, cole na sua IA e siga as perguntas. Pode testar aqui.'
+      'Na Central de Recursos há pedidos prontos para estudar, trabalhar e organizar a semana. Toque em Copiar, cole na sua IA e siga as perguntas. Pode testar aqui.'
     ),
     page(rodaOngs(), SOCIAL.titulo, SOCIAL.texto.join('<span class="vao"></span>'))
   ];
@@ -1699,7 +1768,7 @@ function onboard(again, from) {
         big,
         h(
           'div.copy',
-          h('h1', { style: { fontSize: 'clamp(1.6rem,6.5vw,2.4rem)' } }, 'Quem vai nessa jornada?'),
+          h('h1', { style: { fontSize: 'clamp(1.6rem,6.5vw,2.4rem)' } }, 'Qual é o seu nome?'),
           h('p', 'Sem senha e sem cadastro. Fica salvo só neste aparelho.')
         ),
         h('div.stack', { style: { width: 'min(100%,440px)' } }, nm, err),
@@ -1785,7 +1854,7 @@ function onboard(again, from) {
   };
   const end = () => {
     if (again) return close();
-    const v = nm.value.trim();
+    const v = nm.value.replace(/[\u200B\u2060\uFEFF]/g, '').trim();
     if (!v) {
       err.textContent = 'Escreva um nome ou apelido para entrar.';
       nm.focus();
@@ -1794,6 +1863,7 @@ function onboard(again, from) {
       return;
     }
     DB.name = v;
+    DB.perf = carimbo(DB.perf);
     veste(est.valor());
     DB.seen = true;
     save();
@@ -1831,7 +1901,7 @@ function onboard(again, from) {
   };
   /* chaves de propósito: um manipulador que devolve false cancela a tecla, e nada se escreve no campo */
   nm.onkeydown = e => {
-    if (e.key === 'Enter' && !e.isComposing) end();
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) end();
   };
   nm.oninput = () => (err.textContent = '');
   let p0 = 0,

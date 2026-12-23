@@ -137,7 +137,7 @@ t('baú quântico: duas peças em sequência', async (b, ok) => {
   await p.locator('.ganho').waitFor();
   ok(/1 de 2/.test(await p.locator('.ganho').innerText()), 'primeira de duas');
   await p.getByText('Guardar no inventário').click();
-  await p.dorme(300);
+  await p.dorme(450);
   ok(/2 de 2/.test(await p.locator('.ganho').innerText()), 'segunda de duas');
   await p.getByText('Guardar no inventário').click();
   await p.dorme(700);

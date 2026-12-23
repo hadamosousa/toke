@@ -276,7 +276,7 @@ const REG = {
     [
       'claude-iphone',
       { url: F, ua: UA.iphone, largo: false, claude: { baixar: 1, db: 1 } },
-      'No celular, falta um endereço próprio',
+      'Para usar no celular, o curso precisa de um site só dele',
       /Em um computador, abra este curso/
     ],
     [

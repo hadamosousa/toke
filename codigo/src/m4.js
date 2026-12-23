@@ -100,8 +100,8 @@ COURSE.push({
               h(
                 'div.two',
                 { style: { gridTemplateColumns: '1fr 1fr' } },
-                aluno(0, 'Chutador', '<i class="cor sabe"></i> 60 sabia<br><i class="cor sorte"></i> 10 acertou no chute<br><i class="cor falsa"></i> <b>30 falsas</b>'),
-                aluno(1, 'Honesto', '<i class="cor sabe"></i> 60 sabia<br><i class="cor nao"></i> 40 “não sei”<br><b>nenhuma falsa</b>')
+                aluno(0, 'Chutador', '<i class="cor sabe"></i> 60 que sabia<br><i class="cor sorte"></i> 10 acertos no chute<br><i class="cor falsa"></i> <b>30 respostas falsas</b>'),
+                aluno(1, 'Honesto', '<i class="cor sabe"></i> 60 que sabia<br><i class="cor nao"></i> 40 “não sei”<br><b>nenhuma resposta falsa</b>')
               )
             );
             up();

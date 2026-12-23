@@ -7,7 +7,12 @@
    Ao voltar, o cartão nasce novo e as ações são refeitas de uma vez, sem som, sem animação e com o relógio adiantado. */
 const ALVO = 'button,summary,input,textarea,select,[role=button],[role=switch],[role=checkbox],[role=radio],[role=slider],[tabindex]';
 const LIMITE = 400;
-const meio = id => DB.meio[id] || (DB.meio[id] = { k: null, c: {} });
+/* em: último movimento, para a aba mais recente valer quando há duas */
+const meio = id => {
+  const m = DB.meio[id] || (DB.meio[id] = { k: null, c: {} });
+  m.em = carimbo(m.em);
+  return m;
+};
 const selo = s => {
   let n = 5381;
   for (let i = 0; i < s.length; i++) n = ((n << 5) + n + s.charCodeAt(i)) | 0;

@@ -341,7 +341,7 @@ COURSE.push({
           veja: 'Cada carta diz por onde começar quando aquele critério é o que importa. Veja se a sua aposta muda.',
           ok: [
             'Para escolher de verdade, escreva um pedido difícil e use sempre o mesmo. Um exemplo: “Vitrine de padaria às seis da manhã, vista da calçada, placa com ‘Pão de queijo R$ 4’, duas pessoas lá dentro, uma delas servindo café com a mão esquerda”. Ele testa letras, contagem, mãos, reflexo e uma luz que mistura rua e lâmpada.',
-            'O resto é o teste às cegas do módulo 2, com uma nota para cada um desses itens. Salve o pedido, porque ele serve de novo quando aparecer um gerador que todos juram ser o melhor.'
+            'O resto é o teste às cegas da unidade 2, com uma nota para cada um desses itens. Salve o pedido, porque ele serve de novo quando aparecer um gerador que todos juram ser o melhor.'
           ]
         }
       ],
@@ -795,7 +795,7 @@ COURSE.push({
           t: 'Como comparar geradores de vídeo',
           p: [
             'O vídeo de lançamento mostra o melhor entre sabe-se lá quantas tentativas, escolhido por quem vende. Serve para saber até onde a ferramenta chega num dia bom. Falta saber o que ela faz numa terça-feira comum, com o seu pedido.',
-            'Dá para testar sem pagar. Conferido em dezembro de 2026: quem tem conta Google pode gerar <b>25 vídeos de graça</b> no Google Vids até 31 de janeiro de 2027, pelo computador, em vids.new. Fora da promoção eram quatro por mês. Pagando, cada segundo de vídeo sai entre 7 e 29 centavos de dólar, o que dá de 56 centavos a 2,30 dólares por clipe de oito segundos.'
+            'Dá para testar sem pagar. Quem tem conta Google gera vídeos no Google Vids, pelo computador, em vids.new. São <b>25 vídeos de graça</b> na promoção que vai até 31 de janeiro de 2027; antes dela eram quatro por mês. Confira o limite do dia antes de começar.'
           ],
           w: 'flip',
           d: {
@@ -981,7 +981,7 @@ COURSE.push({
             items: [
               '<b>Roteiro:</b> uma frase por cena',
               '<b>Storyboard:</b> uma imagem parada por cena',
-              '<b>Ficha e referências:</b> travar personagem e lugar',
+              '<b>Ficha e referências:</b> tirar, das imagens aprovadas, o que todo clipe deve repetir',
               '<b>Gerar clipes:</b> a partir das imagens aprovadas',
               '<b>Montar:</b> cortes, narração, música e som',
               '<b>Revisar:</b> continuidade, direitos e aviso de IA'
@@ -990,7 +990,7 @@ COURSE.push({
             why: 'As decisões ficam nas etapas baratas. Errar em uma frase custa segundos; errar em um clipe custa minutos e créditos.',
             tip: 'O que é mais barato corrigir: uma imagem parada ou um clipe pronto?'
           },
-          faz: 'Ponha as seis etapas em ordem, da mais barata de refazer para a mais cara, e toque em “Conferir ordem”.',
+          faz: 'Ponha as seis etapas na ordem em que você faria o trabalho, aprovando o que é barato antes de gastar com o que é caro. Depois toque em “Conferir ordem”.',
           veja: 'Cada etapa aprova alguma coisa parada antes que ela vire clipe. As peças rosadas ainda estão fora do lugar.',
           ok: [
             'A etapa que mais dá vontade de pular é o storyboard, e é nela que a continuidade se resolve. São as cenas em imagem parada, todas na mesma tela, lado a lado. Se o casaco muda de cor entre a terceira e a quarta, você vê na hora e conserta com uma edição. Depois de animado, o mesmo erro só aparece quando os clipes já estão na montagem.',
@@ -1066,9 +1066,7 @@ COURSE.push({
         {
           t: 'Como transcrever pelo celular',
           p: [
-            'Áudio de WhatsApp, o próprio aplicativo transcreve de graça. Em <b>Configurações, Conversas</b>, ligue “Transcrição de mensagens de voz” e escolha português. Depois segure o dedo no áudio e toque em “Transcrever”. Em alguns aparelhos a opção não aparece.',
-            'Para outra gravação, ou para pedir a lista de decisões, use o aplicativo do <b>Gemini</b>. Salve o áudio no celular, toque no +, escolha o arquivo e escreva: “Transcreva palavra por palavra e marque com [confirmar] o que ficou duvidoso”. A conta gratuita aceita até dez minutos de áudio por pedido.',
-            'O que você controla mesmo é a gravação. O programa que transcreve pode ser leve ou grande, e o barulho em volta atrapalha os dois.'
+            'Quem transcreve é um programa, que pode ser leve ou grande, e o barulho em volta atrapalha os dois. O que você controla é a gravação. Compare aqui e, em seguida, veja onde tocar no WhatsApp e no Gemini.'
           ],
           w: (el, done) => {
             const M = [
@@ -1140,13 +1138,13 @@ COURSE.push({
           veja: 'As palavras marcadas são os erros. Descubra o que ajuda mais: trocar de programa ou gravar num lugar silencioso.',
           ok: [
             'Com o ruído no zero, o programa leve errou duas palavras. Com o ruído no máximo, o grande errou as mesmas duas. Neste exemplo, sair da rua valeu tanto quanto trocar de programa, e sair da rua é de graça: celular perto da boca, lugar quieto, uma pessoa por vez.',
-            'Mande os nomes junto com o áudio: “aparecem Helena Prado, Rui e Caio”. “Auditório” o programa recupera pelo contexto, porque combina com palestra. Um sobrenome podia ser qualquer um.',
-            'Se o Gemini recusar o arquivo do WhatsApp, que costuma vir no formato opus, tente o aplicativo do Gemini Notebook. Ele aceita esse formato e guarda a transcrição para você fazer perguntas.',
-            'Pesquisadores que testaram em 2023 o {{Whisper}}, da OpenAI, encontraram em cerca de 1% dos trechos frases inteiras que ninguém tinha dito, mais comuns nas pausas longas. O modelo melhorou depois disso. Mesmo assim, em gravação importante, ouça os silêncios compridos.'
+            'Áudio de WhatsApp, o próprio aplicativo transcreve de graça. Em <b>Configurações, Conversas</b>, ligue “Transcrição de mensagens de voz” e escolha português. Depois segure o dedo no áudio e toque em “Transcrever”. Em alguns aparelhos a opção não aparece.',
+            'Para outra gravação, ou para pedir a lista de decisões, use o aplicativo do <b>Gemini</b>. Salve o áudio no celular, toque no +, escolha o arquivo e escreva: “Transcreva palavra por palavra e marque com [confirmar] o que ficou duvidoso”. A conta gratuita aceita até dez minutos por pedido. Se ele recusar o arquivo do WhatsApp, tente o Gemini Notebook.',
+            'Mande os nomes junto com o áudio: “aparecem Helena Prado, Rui e Caio”. “Auditório” o programa recupera pelo contexto, porque combina com palestra. Um sobrenome podia ser qualquer um.'
           ],
           deep: [
             'Quando o áudio não pode sair de casa',
-            '<p>O Gemini recebe o seu áudio nos servidores do Google. Para a gravação de uma consulta ou de uma conversa delicada, existe outro caminho: o Whisper é gratuito e pode ser instalado no seu computador, sem mandar o áudio a ninguém.</p><p>Ele vem em seis tamanhos. O menor roda em máquina modesta, e o maior pede uma placa de vídeo com uns 10 GB de memória. Comece pelo que se chama turbo, que acerta quase tanto quanto o maior e é cerca de oito vezes mais rápido.</p><p>A instalação é feita digitando comandos e pede dois programas de apoio. Se você nunca fez isso, peça ao seu assistente o passo a passo para o seu computador. E avise o Whisper de que o áudio está em português, para ele não tentar adivinhar pelo começo e errar.</p>'
+            '<p>Pesquisadores que testaram em 2023 o Whisper, da OpenAI, encontraram em cerca de 1% dos trechos frases inteiras que ninguém tinha dito, mais comuns nas pausas longas. O modelo melhorou depois disso. Mesmo assim, em gravação importante, ouça os silêncios compridos.</p><p>O Gemini recebe o seu áudio nos servidores do Google. Para a gravação de uma consulta ou de uma conversa delicada, existe outro caminho: o Whisper é gratuito e pode ser instalado no seu computador, sem mandar o áudio a ninguém.</p><p>Ele vem em seis tamanhos. O menor roda em máquina modesta, e o maior pede uma placa de vídeo com uns 10 GB de memória. Comece pelo que se chama turbo, que acerta quase tanto quanto o maior e é cerca de oito vezes mais rápido.</p><p>A instalação é feita digitando comandos e pede dois programas de apoio. Se você nunca fez isso, peça ao seu assistente o passo a passo para o seu computador. E avise o Whisper de que o áudio está em português, para ele não tentar adivinhar pelo começo e errar.</p>'
           ]
         },
         {

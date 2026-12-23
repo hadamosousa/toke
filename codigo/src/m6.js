@@ -32,7 +32,7 @@ COURSE.push({
   t: 'O que fazer depois do curso',
   s: 'Uma oferta, alguns cursos, boas fontes e um projeto seu',
   abre: [
-    'Este é o último módulo, e o assunto continua andando. Modelos trocam de versão, preços sobem, aplicativos fecham. O que serve em qualquer ano é o hábito de conferir, e este módulo é um treino dele.',
+    'Esta é a última unidade, e o assunto continua andando. Modelos trocam de versão, preços sobem, aplicativos fecham. O que serve em qualquer ano é o hábito de conferir, e esta unidade é um treino dele.',
     'Você vai usá-lo diante de uma oferta “grátis por 12 meses”, de um curso que promete certificado, de uma manchete sobre médicos e máquinas e de seis histórias impressionantes.',
     'No meio disso há cinco minutos de relógio para você fazer uma coisa sua, do pedido até a conferência. Se for pular alguma lição, que não seja essa.'
   ],
@@ -291,7 +291,7 @@ COURSE.push({
           veja: 'O curso sugerido e a última linha, a meta de saída. Fique com a que você gostaria de poder contar a alguém.',
           ok: [
             'A rota para em dois cursos de propósito. Com cinco matrículas abertas, a semana vai embora escolhendo qual abrir. Faça um e procure o segundo quando o primeiro tiver virado alguma coisa, como um pedido que você passou a usar ou uma página que alguém visitou.',
-            'E nada impede de começar antes do curso. Com o que viu nos módulos 1 a 4 você já consegue tentar a tarefa hoje. Vai travar em algum ponto, e esse ponto é um ótimo motivo para abrir a aula. Com uma dúvida sua na cabeça, você assiste procurando a resposta.'
+            'E nada impede de começar antes do curso. Com o que viu nas unidades 1 a 4 você já consegue tentar a tarefa hoje. Vai travar em algum ponto, e esse ponto é um ótimo motivo para abrir a aula. Com uma dúvida sua na cabeça, você assiste procurando a resposta.'
           ]
         },
         {
@@ -504,7 +504,7 @@ COURSE.push({
           ],
           deep: [
             'Um estudo lido com a IA',
-            '<p>O resumo de um artigo científico, o <i>abstract</i>, costuma ser público mesmo quando o texto completo é pago. Copie e cole no chat com este pedido: “Explique para quem não é da área. Quem participou? Com o que a IA foi comparada? O que foi medido? O que os autores dizem que o estudo não mostra? Para cada resposta, copie a frase do original que a sustenta”.</p><p>O final do pedido é o mesmo do módulo 4: copiar o trecho que sustenta cada resposta. Com a frase ao lado, a conferência leva segundos, e o que vier sem frase é palpite.</p><p>A pergunta sobre o que o estudo não mostra costuma render mais que as outras. É ali que os autores admitem, em tom discreto, o que a manchete deixou de fora.</p>'
+            '<p>O resumo de um artigo científico, o <i>abstract</i>, costuma ser público mesmo quando o texto completo é pago. Copie e cole no chat com este pedido: “Explique para quem não é da área. Quem participou? Com o que a IA foi comparada? O que foi medido? O que os autores dizem que o estudo não mostra? Para cada resposta, copie a frase do original que a sustenta”.</p><p>O final do pedido é o mesmo da unidade 4: copiar o trecho que sustenta cada resposta. Com a frase ao lado, a conferência leva segundos, e o que vier sem frase é palpite.</p><p>A pergunta sobre o que o estudo não mostra costuma render mais que as outras. É ali que os autores admitem, em tom discreto, o que a manchete deixou de fora.</p>'
           ]
         },
         {
@@ -535,7 +535,7 @@ COURSE.push({
           ],
           deep: [
             'O atalho do raio X',
-            '<p>Em 2018, pesquisadores treinaram um modelo para achar pneumonia em radiografias, com 158.323 imagens de três instituições americanas. Em três de cinco comparações, ele foi pior com imagens de fora do que com as do lugar onde tinha aprendido.</p><p>Procurando o motivo, descobriram que dava para dizer de qual hospital vinha uma radiografia com acerto acima de 99%. Cada lugar tem o seu aparelho, a sua posição de paciente, as suas marcas no filme. E cada lugar tem uma proporção diferente de doentes. Reconhecer o hospital já era meio caminho para o palpite.</p><p>Ninguém programou o atalho. Ele estava nos exemplos, como a cor estava nas frutas que você mostrou à máquina no módulo 1. É por isso que o quarto degrau pesa tanto mais que o terceiro.</p>'
+            '<p>Em 2018, pesquisadores treinaram um modelo para achar pneumonia em radiografias, com 158.323 imagens de três instituições americanas. Em três de cinco comparações, ele foi pior com imagens de fora do que com as do lugar onde tinha aprendido.</p><p>Procurando o motivo, descobriram que dava para dizer de qual hospital vinha uma radiografia com acerto acima de 99%. Cada lugar tem o seu aparelho, a sua posição de paciente, as suas marcas no filme. E cada lugar tem uma proporção diferente de doentes. Reconhecer o hospital já era meio caminho para o palpite.</p><p>Ninguém programou o atalho. Ele estava nos exemplos, como a cor estava nas frutas que você mostrou à máquina na unidade 1. É por isso que o quarto degrau pesa tanto mais que o terceiro.</p>'
           ]
         },
         {
@@ -601,7 +601,7 @@ COURSE.push({
         {
           t: 'Monte o pedido que você vai usar',
           p: [
-            'O pedido abaixo começa pela sua situação e traz três das quatro partes do módulo 2: contexto, tarefa e formato. A persona ficou de fora porque muda o tom e não faz a resposta acertar mais. O contexto está entre colchetes, à sua espera: só você sabe qual é a pendência e o que já tentou.'
+            'O pedido abaixo começa pela sua situação e traz três das quatro partes da unidade 2: contexto, tarefa e formato. A persona ficou de fora porque muda o tom e não faz a resposta acertar mais. O contexto está entre colchetes, à sua espera: só você sabe qual é a pendência e o que já tentou.'
           ],
           w: (el, done) => {
             falta(done, 2, 'escolha');
@@ -634,8 +634,6 @@ COURSE.push({
               p.innerHTML = esc(txt())
                 .replace(/\n/g, '<br>')
                 .replace('[escreva aqui em uma frase]', '<span class="warn">[escreva aqui em uma frase]</span>');
-              DB.mission = txt();
-              save();
             };
             el.append(
               h('span.lab', 'Área'),
@@ -686,7 +684,7 @@ COURSE.push({
           veja: 'O pedido se reescreve a cada escolha. O trecho entre colchetes é o que só você pode completar.',
           ok: [
             'Duas frases desse pedido trabalham mais do que parecem. “Faça até 2 perguntas” leva o modelo a descobrir o que falta antes de escrever. “Se não tiver certeza de algum fato, diga” abre um lugar para a dúvida, que raramente aparece sem convite.',
-            'Nenhuma das duas garante nada, e o módulo 4 mostrou por quê. Elas diminuem o conserto. Já no trecho entre colchetes, escreva como contaria a um vizinho: “preciso convencer minha mãe a trocar o plano do celular, e ela odeia mudança”. Isso vale por uma lista inteira de adjetivos, porque diz com quem, o quê e onde está a dificuldade.'
+            'Nenhuma das duas garante nada, e a unidade 4 mostrou por quê. Elas diminuem o conserto. Já no trecho entre colchetes, escreva como contaria a um vizinho: “preciso convencer minha mãe a trocar o plano do celular, e ela odeia mudança”. Isso vale por uma lista inteira de adjetivos, porque diz com quem, o quê e onde está a dificuldade.'
           ]
         },
         {
@@ -845,7 +843,7 @@ COURSE.push({
               cl
             );
           },
-          faz: 'Abra o assistente em outra aba, cole o pedido e toque em “Começar”. Marque cada etapa ao terminar, pelo menos três.',
+          faz: 'Abra o seu assistente, no aplicativo dele ou em outra aba, cole o pedido e toque em “Começar”. Marque cada etapa ao terminar, pelo menos três.',
           veja: 'A etapa com contorno amarelo é a que o relógio espera de você agora. Se a campainha da porta tocar, pause.',
           ok: [
             'Se a segunda versão ficou melhor, veja o que você escreveu entre uma e outra. Costuma ser uma frase comum, como “o segundo parágrafo serve para qualquer pessoa, troque por algo do meu caso”. Criticar rende mais que caprichar no primeiro pedido, porque já existe um texto na tela e você enxerga o que falta nele.',
@@ -1118,7 +1116,7 @@ COURSE.push({
               {
                 t: 'Um estúdio de uma pessoa só',
                 i: 'filme',
-                b: '<p>Com o que você viu no módulo 3, uma pessoa faz sozinha o roteiro, as imagens, o som e a montagem de um curta. Ficou tão barato que a internet encheu de curtas bonitos em que nada acontece.</p>'
+                b: '<p>Com o que você viu na unidade 3, uma pessoa faz sozinha o roteiro, as imagens, o som e a montagem de um curta. Ficou tão barato que a internet encheu de curtas bonitos em que nada acontece.</p>'
               }
             ]
           },
@@ -1177,6 +1175,7 @@ COURSE.push({
                     return;
                   }
                   DB.idea = v;
+                  DB.ideaEm = carimbo(DB.ideaEm);
                   save();
                   S.ok();
                   f.say('Guardada. Você acha essa frase no seu perfil.', 'y');

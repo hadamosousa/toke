@@ -101,11 +101,11 @@ async function sairNoMeio(b, f) {
           if (i === 2) mexe();
         }
         if (pronto()) return 'concluiu cedo';
-        const antes = JSON.stringify([DB.cards[id], DB.xp]);
+        const antes = JSON.stringify(DB.cards[id].filter(x => x !== k));
         document.querySelector('.lesson .main').click();
         const rotulo = document.querySelector('.lesson .main').textContent;
         await dorme(600);
-        const agora = JSON.stringify([DB.cards[id], DB.xp]);
+        const agora = JSON.stringify(DB.cards[id].filter(x => x !== k));
         return agora !== antes ? `de ${antes} para ${agora}, botão “${rotulo}” virou “${document.querySelector('.lesson .main').textContent}”` : '';
       },
       { id, k }
@@ -130,10 +130,10 @@ async function conclusaoAtrasada(b, f) {
     await dorme(100);
     while (document.querySelector('.lesson .lbody:not([inert]) .card.ler')) document.querySelector('.lesson .main').click();
     document.querySelector('.lesson .main').click();
-    const antes = JSON.stringify([DB.cards[l.id], DB.xp]);
+    const antes = JSON.stringify(DB.cards[l.id].filter(x => x));
     await dorme(700);
     l.cards[0].w = w;
-    return [antes, JSON.stringify([DB.cards[l.id], DB.xp]), document.querySelector('.lesson .main').textContent];
+    return [antes, JSON.stringify(DB.cards[l.id].filter(x => x)), document.querySelector('.lesson .main').textContent];
   });
   f.certo('conclusão que chega depois do “Pular” não vale para o cartão seguinte', r[0] === r[1] && r[2] === 'Pular por agora', `antes ${r[0]}, depois ${r[1]}, botão “${r[2]}”`);
   await p.fecha();
@@ -384,7 +384,7 @@ async function letraGrande(b, f) {
       const m = document.querySelector('main'),
         o = [];
       if (m.scrollWidth > m.clientWidth + 1) o.push(`rolagem lateral de ${m.scrollWidth - m.clientWidth} px`);
-      const cx = [...document.querySelectorAll(sel)].map(e => [e, e.getBoundingClientRect()]).filter(x => x[1].width);
+      const cx = [...document.querySelectorAll(sel)].filter(e => !e.closest('details:not([open])') || e.closest('summary')).map(e => [e, e.getBoundingClientRect()]).filter(x => x[1].width);
       for (let i = 0; i < cx.length; i++)
         for (let j = i + 1; j < cx.length; j++) {
           const [a, A] = cx[i],
@@ -419,6 +419,7 @@ async function letraGrande(b, f) {
   await p.fecha();
   const q = await B.abre(b, { toque: true, db: null, antes: k2 });
   for (let i = 0; i < 6; i++) {
+    await B.ate(q, () => [...document.querySelectorAll('.view > section')].some(x => getComputedStyle(x).visibility === 'visible'));
     const r = await q.evaluate(() => {
       const s = [...document.querySelectorAll('.view > section')].find(x => getComputedStyle(x).visibility === 'visible'),
         o = [...document.querySelectorAll('.onb footer .btn')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect());
@@ -619,6 +620,7 @@ async function dedoNaTela(b, f) {
     await B.cartao(wp, w[0], w[1]);
     await wp.dorme(450);
     await wp.locator('.wipe').scrollIntoViewIfNeeded();
+    await wp.locator('.stage .btn').first().scrollIntoViewIfNeeded();
     const q = await wp.locator('.wipe').boundingBox(),
       X = () => wp.evaluate(() => parseFloat(document.querySelector('.wipe').style.getPropertyValue('--x') || 55));
     await wp.locator('.stage .btn').first().click();

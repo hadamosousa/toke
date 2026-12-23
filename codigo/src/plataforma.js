@@ -463,8 +463,8 @@ function cartao() {
               'Aqui dentro o curso funciona inteiro, com internet, mas não vira aplicativo. ' + PEDE
             )
           : mk(
-              'No celular, falta um endereço próprio',
-              'Aqui dentro o curso funciona inteiro, com internet, mas o Claude não transforma artefato em aplicativo de celular. Quem tem um computador resolve em uns dez minutos, uma vez só.',
+              'Para usar no celular, o curso precisa de um site só dele',
+              'Aqui dentro o curso funciona inteiro, com internet, mas daqui ele não vira aplicativo de celular. Com um computador, você cria o site em uns dez minutos, uma vez só.',
               passosPublicar()
             );
     if (EST.inst === 'installed')
@@ -481,7 +481,7 @@ function cartao() {
       );
     return mk(
       'Instale pelo Claude do computador',
-      'No navegador, um artefato não vira aplicativo. No Claude para Mac ou Windows, vira.',
+      'Pelo navegador não dá para instalar. Pelo aplicativo do Claude para Mac ou Windows, dá.',
       passosClaude()
     );
   }
@@ -791,17 +791,35 @@ const peso = d =>
   (d.idea ? 1 : 0);
 const valido = d => d && typeof d.name === 'string' && d.done && typeof d.done === 'object' && Array.isArray(d.days);
 /* Muda DB no lugar: a lição aberta guarda referência às listas de cartões. Devolve true se algo novo entrou */
+/* energias do que r fez e DB ainda não tinha */
+const ganhou = r => {
+  let n = 0;
+  for (const k in r.cards || {}) n += 10 * r.cards[k].filter(x => !(DB.cards[k] || []).includes(x)).length;
+  for (const k in r.done) if (!DB.done[k]) n += 30;
+  for (const k in r.quiz || {}) {
+    const m = !DB.quiz[k] && COURSE.find(m => m.id === k);
+    if (m) n += Math.max(20, m.quiz.length * 25 - (r.quiz[k].best || 0) * 5);
+  }
+  return n + 5 * (r.copied || []).filter(x => !DB.copied.includes(x)).length;
+};
+const PERFIL = ['name', 'av', 'sound', 'perf'];
 function junta(r) {
   const antes = JSON.stringify(DB),
-    base = peso(r) > peso(DB) || !DB.name;
+    base = peso(r) > peso(DB) || !DB.name,
+    pf = (r.perf || 0) - (DB.perf || 0),
+    xp = Math.max(r.xp || 0, DB.xp + Math.min(ganhou(r), r.xp || 0));
+  const nova = (r.ideaEm || 0) > (DB.ideaEm || 0),
+    ideia = nova ? r.idea : DB.idea || r.idea || '',
+    ideaEm = Math.max(r.ideaEm || 0, DB.ideaEm || 0);
   const une = (a, b) => (b || []).forEach(x => a.includes(x) || a.push(x));
-  for (const k in r) if (!(k in DB) || (base && (typeof r[k] !== 'object' || r[k] === null))) DB[k] = structuredClone(r[k]);
+  for (const k in r) if (k !== 'vida' && !(pf < 0 && DB.name && PERFIL.includes(k)) && (!(k in DB) || (base && (typeof r[k] !== 'object' || r[k] === null)))) DB[k] = structuredClone(r[k]);
+  if (pf > 0 && r.name) for (const k of PERFIL) DB[k] = r[k];
   for (const k in r.done) {
     if (!DB.done[k]) delete DB.meio[k];
     DB.done[k] = DB.done[k] || r.done[k];
   }
-  /* missão pela metade: a daqui vale; a de lá só entra se aqui não houver nada dela */
-  for (const k in r.meio) if (!DB.meio[k] && !DB.done[k] && !DB.quiz[k.replace('-quiz', '')]) DB.meio[k] = structuredClone(r.meio[k]);
+  /* missão pela metade: vale a mexida por último */
+  for (const k in r.meio) if ((!DB.meio[k] || (r.meio[k].em || 0) > (DB.meio[k].em || 0)) && !DB.done[k] && !DB.quiz[k.replace('-quiz', '')]) DB.meio[k] = structuredClone(r.meio[k]);
   const vi = new Set(DB.hist.map(String));
   DB.hist = [...DB.hist, ...(r.hist || []).filter(x => !vi.has(String(x)))].sort((a, b) => a[0] - b[0]).slice(-300);
   for (const k in r.quiz) if (!DB.quiz[k] || r.quiz[k].best < DB.quiz[k].best) DB.quiz[k] = { ...r.quiz[k] };
@@ -809,13 +827,17 @@ function junta(r) {
   une(DB.days, r.days);
   DB.days.sort();
   une(DB.copied, r.copied);
-  DB.idea = DB.idea || r.idea || '';
+  DB.idea = ideia;
+  DB.ideaEm = ideaEm;
   /* peças, baús e compras se somam; o visual é o de quem estudou mais */
   une(DB.inv, r.inv);
   if (!r.eco) une(DB.inv, Object.values(r.look || {}).filter(id => id && ACS.POR[id] && !ECO.PADRAO.has(id)));
+  const novas = Object.keys(r.compras || {}).filter(i => !DB.compras[i]);
   for (const k of ['baus', 'compras']) for (const i in r[k] || {}) DB[k][i] = DB[k][i] || r[k][i];
-  if (base && r.look) DB.look = { ...r.look };
-  for (const k of ['xp', 'best', 'missions']) if (r[k] > (DB[k] || 0)) DB[k] = r[k];
+  if (r.look && (pf > 0 || (!pf && base))) DB.look = { ...r.look };
+  for (const k of ['xp', 'best']) if (r[k] > (DB[k] || 0)) DB[k] = r[k];
+  DB.xp = xp;
+  ECO.perdoa(novas);
   return JSON.stringify(DB) !== antes;
 }
 /* Progresso que veio dentro do arquivo: entra uma vez só, para "Apagar tudo" continuar valendo depois */
@@ -845,14 +867,25 @@ const lida = k => {
 };
 recebe();
 /* Duas abas abertas: o que uma grava entra na outra, e nenhuma apaga o avanço da vizinha */
-addEventListener('storage', e => {
-  if (e.key !== KEY) return;
-  if (!e.newValue) return location.reload();
+const chega = t => {
   try {
-    const d = JSON.parse(e.newValue);
-    if (valido(d) && junta(d) && !overlay && !$('.onb') && !$('.sheet')) render();
+    const d = JSON.parse(t);
+    if (!valido(d)) return;
+    const v = (d.vida || 0) - (DB.vida || 0);
+    if (v) {
+      /* a outra aba apagou tudo: esta recomeça com ela. Se foi esta que apagou, o registro velho não volta */
+      clearTimeout(adia);
+      adia = 0;
+      return v > 0 ? location.reload() : save();
+    }
+    if (junta(d) && !overlay && !$('.onb') && !$('.sheet')) render();
   } catch (_) {}
-});
+};
+addEventListener('storage', e => e.key === KEY && (e.newValue ? chega(e.newValue) : location.reload()));
+/* aba que dormiu pode não ter recebido o aviso: ao voltar, relê antes de gravar por cima */
+const rele = () => document.hidden || adia || (lida(KEY) && chega(lida(KEY)));
+document.addEventListener('visibilitychange', rele);
+addEventListener('pageshow', e => e.persisted && rele());
 
 /* ---------- Versão nova e uso sem internet ---------- */
 async function registra() {

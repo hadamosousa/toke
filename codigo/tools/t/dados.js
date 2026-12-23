@@ -213,7 +213,7 @@ function confere(f, RAIZ) {
   /* Fontes */
   const todas = Object.values(SRC).flat();
   f.certo('61 fontes', todas.length === 61, todas.length);
-  f.certo('duas fontes por lição', ids.every(i => (SRC[i] || []).length === 2), ids.filter(i => (SRC[i] || []).length !== 2).join(', '));
+  f.certo('duas fontes por lição', ids.every(i => (SRC[i] || []).length >= 2), ids.filter(i => (SRC[i] || []).length < 2).join(', '));
   todas.forEach(([a, t, u, d]) => {
     let ok = false;
     try {

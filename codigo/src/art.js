@@ -46,9 +46,6 @@ const I = {
     '<path d="M4 7.500A3.500 3.500 0 017.500 4h9A3.500 3.500 0 0120 7.500v5a3.500 3.500 0 01-3.500 3.500H11l-5 4v-4.300a3.500 3.500 0 01-2-3.200z"/>'
   ),
   phone: _u('<rect x="7" y="3" width="10" height="18" rx="3"/><path d="M11 17.500h2"/>'),
-  plus: _u('<path d="M12 5v14M5 12h14"/>'),
-  spark: _u('<path d="M12 3c.8 5 3.500 8 9 9-5.500 1-8.200 4-9 9-.8-5-3.500-8-9-9 5.500-1 8.200-4 9-9z" fill="currentColor"/>'),
-  snd: _u('<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500zM16.500 9a4.500 4.500 0 010 6M19 6.500a8 8 0 010 11"/>')
 };
 /* Ícones chapados (48) — usam a cor do texto em dois tons */
 const _f = p => `<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${p}</svg>`;

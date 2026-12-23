@@ -366,7 +366,7 @@ COURSE.push({
                 why: 'São sete jeitos de dizer a mesma coisa. Ficou comprido e continuou vago. “Explique para minha mãe, que nunca usou aplicativo de banco” diz mais em metade do espaço.'
               },
               {
-                t: '“Se faltar alguma informação, me pergunte antes de escrever.”',
+                t: '“Escreva o convite do batizado da minha neta, para mandar no WhatsApp. Se faltar alguma informação, me pergunte antes de escrever.”',
                 s: 'R',
                 why: 'Uma pessoa nova no emprego perguntaria sozinha. O modelo costuma supor e seguir em frente, a menos que você peça isto.'
               },
@@ -385,7 +385,7 @@ COURSE.push({
           faz: 'Leia cada pedido e deslize a carta: para a esquerda se precisa ser refeito, para a direita se já pode ir. São seis, e os botões fazem o mesmo.',
           veja: 'O porquê aparece logo depois de cada decisão. Dois pedidos parecem caprichados e não dizem quase nada.',
           ok: [
-            'Os dois que passaram têm algo em comum: lendo a resposta, dá para saber se foram atendidos. Ou a IA escolheu uma máquina e explicou, ou enrolou. Já “didático e objetivo” não permite essa conferência, e por isso não orienta ninguém.',
+            'Os dois que passaram têm algo em comum: lendo a resposta, dá para saber se foram atendidos. Ou a IA escolheu uma máquina e explicou, ou enrolou. Ou perguntou a data e o lugar, ou inventou. Já “didático e objetivo” não permite essa conferência, e por isso não orienta ninguém.',
             'Antes de enviar um pedido que importa, tente responder o que deve voltar, para quem é e como você vai saber que ficou bom. Se empacar em alguma, já sabe o que está faltando escrever.'
           ],
           deep: [
@@ -444,7 +444,7 @@ COURSE.push({
               b.set([['Pronto para enviar', q, q < 60 ? 'var(--yellow)' : 'var(--teal)']]);
               falta(done, 4 - st.curto - st.ex - st.tom - st.cta, 'ajuste no convite', 'ajustes no convite');
               if (q === 100) {
-                f.say(`Pode mandar. Foram ${n} mensagens, contando o pedido inicial, e cada correção mexeu numa coisa só.`, 'y');
+                f.say(`Pode mandar. Foram ${n} mensagens, contando o pedido inicial. As que ajudaram diziam o que mudar.`, 'y');
                 done();
               }
             };
@@ -528,7 +528,7 @@ COURSE.push({
             render();
           },
           faz: 'Toque nas mensagens, uma por vez, até a barra “Pronto para enviar” chegar a 100%.',
-          veja: 'Releia o convite depois de cada toque. A mensagem que ajuda mexe em um ponto só, e dá para achar onde foi.',
+          veja: 'Releia o convite depois de cada toque. A mensagem que ajuda diz o que mudar, e dá para achar no texto onde foi.',
           ok: [
             'As quatro mensagens que funcionaram dizem qual parte mudar e para onde: a data vai para a frente, o texto cai pela metade, o fim ganha um prazo. A das 40 mudas faz algo a mais, porque entrega um fato que faltava. “Melhora” deixa o modelo com a mesma informação que ele já tinha, e com ela só sai outra versão da mesma resposta.',
             'Quando você não souber explicar o que incomoda, peça para escolher: “me dê três versões bem diferentes deste convite”. Comparar é mais fácil que descrever. Depois basta dizer “a segunda, com o final da primeira”.'
@@ -849,7 +849,7 @@ COURSE.push({
               {
                 t: 'Perplexity',
                 i: 'lupa',
-                b: '<p>Buscador com IA. Pesquisa na web e entrega uma resposta curta, com links numerados para conferir.</p><p>Os números só valem para quem clica. A última lição deste módulo mostra por quê.</p>'
+                b: '<p>Buscador com IA. Pesquisa na web e entrega uma resposta curta, com links numerados para conferir.</p><p>Os números só valem para quem clica. A última lição desta unidade mostra por quê.</p>'
               },
               {
                 t: 'Adobe Firefly',
@@ -892,7 +892,7 @@ COURSE.push({
               {
                 t: 'Clarear a foto escura do bolo para o anúncio',
                 z: 'm',
-                why: 'Entra foto, sai foto. O módulo 3 trata de como pedir isso.',
+                why: 'Entra foto, sai foto. A unidade 3 trata de como pedir isso.',
                 no: 'A resposta que você quer é uma foto, e só uma das famílias devolve foto editada.'
               },
               {
@@ -1202,7 +1202,7 @@ COURSE.push({
           ],
           deep: [
             'A aula que piorou o resultado',
-            '<p>Há um detalhe desconfortável para um módulo que ensina a pedir. Na tarefa de fora, quem trabalhou sem IA acertou 84,5% das vezes. Quem usou IA, 70,6%. Quem usou IA depois de receber uma aula sobre como escrever prompts, 60%.</p><p>O número sozinho não explica por que a aula atrapalhou. Uma leitura possível é que quem foi treinado confia mais no que recebe. De todo modo, um pedido bem feito não traz para dentro da fronteira uma tarefa que está fora dela.</p><p>Para achar a sua, liste dez tarefas suas e teste cada uma três vezes, com casos em que você já sabe a resposta. Se a IA acertar os três, delegue com conferência leve. Se errar um, use só como rascunho. A linha anda a cada geração de modelos, então refaça de tempos em tempos.</p>'
+            '<p>Há um detalhe desconfortável para uma unidade que ensina a pedir. Na tarefa de fora, quem trabalhou sem IA acertou 84,5% das vezes. Quem usou IA, 70,6%. Quem usou IA depois de receber uma aula sobre como escrever prompts, 60%.</p><p>O número sozinho não explica por que a aula atrapalhou. Uma leitura possível é que quem foi treinado confia mais no que recebe. De todo modo, um pedido bem feito não traz para dentro da fronteira uma tarefa que está fora dela.</p><p>Para achar a sua, liste dez tarefas suas e teste cada uma três vezes, com casos em que você já sabe a resposta. Se a IA acertar os três, delegue com conferência leve. Se errar um, use só como rascunho. A linha anda a cada geração de modelos, então refaça de tempos em tempos.</p>'
           ]
         },
         {
@@ -1354,12 +1354,10 @@ COURSE.push({
             const up = () => {
               const n = pick.filter(x => x >= 0).length;
               sum.innerHTML = n
-                ? `<b>Seu kit (${n} de 5)</b><br>${K.map((k, i) => (pick[i] >= 0 ? `<div style="margin-top:7px"><b>${k[1][pick[i]][0]}</b> para ${k[0].toLowerCase()}<br><span style="font-size:.92rem">${k[1][pick[i]][1]}</span></div>` : '')).join('')}`
+                ? `<b>Seu kit (${n} de 5)</b><br>${K.map((k, i) => (pick[i] >= 0 ? `<div style="margin-top:7px"><b>${k[1][pick[i]][0]}</b> para ${k[0][0].toLowerCase() + k[0].slice(1)}<br><span style="font-size:.92rem">${k[1][pick[i]][1]}</span></div>` : '')).join('')}`
                 : 'O seu kit aparece aqui, com o limite de cada escolha.';
               falta(done, 5 - n, 'função', 'funções');
               if (n === 5) {
-                DB.kit = K.map((k, i) => k[1][pick[i]][0]);
-                save();
                 done();
               }
             };
@@ -1459,7 +1457,7 @@ COURSE.push({
           ok: [
             '“Pedro Álvares Cabral” aparece em uma infinidade de textos lidos no treino, e mesmo assim a resposta foi que as fontes não tratam disso. A ferramenta foi montada para usar só o que está na mesa. Isso se chama {{ancoragem em fontes|ancoragem}}.',
             'Para estudar, a teimosia é uma vantagem. Se a prova vai cobrar a apostila do professor, interessa o que a apostila diz, mesmo que a internet discorde. E cada número leva ao trecho original, o que faz a conferência durar segundos.',
-            'Ainda dá para errar. Ele pode entender mal um parágrafo ou juntar duas fontes que falam de coisas diferentes. O módulo 4 volta a esse assunto.'
+            'Ainda dá para errar. Ele pode entender mal um parágrafo ou juntar duas fontes que falam de coisas diferentes. A unidade 4 volta a esse assunto.'
           ]
         },
         {

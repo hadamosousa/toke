@@ -173,10 +173,10 @@ async function anuncios(b, f) {
         R = [...S.querySelectorAll('.stage input[type=range]')].slice(0, 2),
         V = [...S.querySelectorAll('[aria-live],[role=status],[role=alert]')].filter(e => e.getAttribute('aria-live') !== 'off');
       const aninha = V.filter(e => V.some(x => x !== e && x.contains(e))).length,
-        longo = Math.max(0, ...V.map(e => e.textContent.length));
+        longo = Math.max(0, ...V.map(e => e.innerText.length));
       let n = 0;
       const o = V.map(e => {
-        const m = new MutationObserver(() => n++);
+        const m = new MutationObserver(() => e.getAttribute('aria-live') !== 'off' && n++);
         m.observe(e, { childList: true, characterData: true, subtree: true });
         return m;
       });

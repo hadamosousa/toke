@@ -637,16 +637,33 @@ const BLANK = {
   sound: true,
   copied: [],
   idea: '',
-  missions: 0,
+  ideaEm: 0,
   meio: {},
   hist: [],
-  ult: ''
+  ult: '',
+  vida: 0, /* muda ao apagar tudo: a outra aba não devolve o que foi apagado */
+  perf: 0 /* quando nome, visual e som mudaram: vale o mais recente */
 };
+/* carimbo que só anda para a frente, mesmo que o relógio do aparelho volte */
+const carimbo = antes => Math.max(Date.now(), (+antes || 0) + 1);
 let MEM = null;
 /* completa o que faltar ou vier nulo com o registro em branco */
 const inteiro = o => {
   const b = structuredClone(BLANK);
-  for (const k in o) if (o[k] != null || !(k in b)) b[k] = o[k];
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return b;
+  for (const k in o) {
+    const v = o[k];
+    if (k in b && (v == null || typeof v !== typeof b[k] || Array.isArray(v) !== Array.isArray(b[k]))) continue;
+    b[k] = v;
+  }
+  for (const g of ['quiz', 'cards', 'meio']) for (const i in b[g]) if (!b[g][i] || typeof b[g][i] !== 'object') delete b[g][i];
+  for (const i in b.cards) b.cards[i] = Array.isArray(b.cards[i]) ? b.cards[i].filter(Number.isInteger) : [];
+  for (const i in b.quiz) if (!(b.quiz[i].best >= 0)) b.quiz[i].best = 0;
+  for (const i in b.compras) if (!(b.compras[i] > 0)) delete b.compras[i];
+  for (const g of ['days', 'copied', 'inv']) b[g] = b[g].filter(x => typeof x === 'string');
+  b.hist = b.hist.filter(Array.isArray);
+  b.xp = clamp(Math.round(b.xp) || 0, 0, 1e5);
+  b.name = b.name.trim().slice(0, 24);
   return b;
 };
 /* O curso já teve outro nome: o progresso guardado com ele passa para o atual, uma vez */
@@ -661,10 +678,15 @@ try {
     });
 } catch (_) {}
 const load = () => {
+  let r = null;
   try {
-    const r = localStorage.getItem(KEY);
+    r = localStorage.getItem(KEY);
     return inteiro(r ? JSON.parse(r) : {});
   } catch (_) {
+    /* registro ilegível: guarda uma cópia antes que o novo o substitua */
+    try {
+      r && localStorage.setItem(KEY + ':quebrado', r);
+    } catch (_) {}
     return MEM || structuredClone(BLANK);
   }
 };
@@ -702,6 +724,7 @@ async function copyText(t) {
     await navigator.clipboard.writeText(t);
     return true;
   } catch (_) {}
+  const foco = document.activeElement;
   const a = h('textarea', { style: { position: 'fixed', top: '0', left: '0', opacity: '0' }, readonly: true });
   a.value = t;
   document.body.append(a);
@@ -712,11 +735,17 @@ async function copyText(t) {
     ok = document.execCommand('copy');
   } catch (_) {}
   a.remove();
+  foco && foco.isConnected && foco.focus({ preventScroll: true });
   return ok;
 }
 /* Um aviso por vez: o seguinte troca o texto, e ele sai por onde entrou */
 let TOAST = null;
 function toast(m) {
+  /* alguém tirou o aviso da tela: este nasce novo */
+  if (TOAST && !TOAST.e.isConnected) {
+    clearTimeout(TOAST.t);
+    TOAST = null;
+  }
   if (!TOAST) {
     const e = h('div.toast', { role: 'status' });
     document.body.append(e);
@@ -863,6 +892,7 @@ function sheet(build, { label = 'Janela', fim } = {}) {
     soft: box,
     done: () => {
       if (open) return;
+      removeEventListener('resize', size);
       scr.remove();
       box.remove();
       fim && fim();
@@ -1009,15 +1039,77 @@ function range(label, { min = 0, max = 100, step = 1, value = 50, fmt = v => v, 
   const o = h('output'),
     i = h('input', { type: 'range', min, max, step, 'aria-label': label });
   i.value = value;
+  /* a bola desenhada segue o dedo sem degraus; o valor continua sendo o do campo, com as paradas dele */
+  const cheio = h('i.cheio'),
+    bola = h('i.bola'),
+    faixa = h('span.faixa', h('i.trilha-r', cheio), bola, i),
+    alvo = () => (+i.value - min) / (max - min);
+  let q = (value - min) / (max - min),
+    mola = null,
+    solto = true,
+    tocou = false;
+  const poe = x => {
+      q = x;
+      faixa.style.setProperty('--q', x);
+    },
+    vai = x => {
+      if (QUIETO || calm() || !faixa.isConnected) {
+        mola && mola.stop();
+        mola = null;
+        return poe(x);
+      }
+      if (mola) mola.to(x);
+      else mola = spring({ from: q, to: x, resp: 0.22, damp: 0.86, eps: 0.0015, on: poe, done: () => (mola = null) });
+    };
+  const segue = e => {
+    const r = i.getBoundingClientRect();
+    const x = clamp((e.clientX - r.left - 17) / (r.width - 34), 0, 1);
+    if (mola && Math.abs(x - q) > 0.08) return vai(x);
+    mola && mola.stop();
+    mola = null;
+    poe(x);
+  };
+  i.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    solto = false;
+    const r = i.getBoundingClientRect();
+    /* pegou na bola: ela já sai junto. No trilho, espera o campo aceitar o toque */
+    tocou = Math.abs(e.clientX - r.left - 17 - q * (r.width - 34)) < 24;
+  });
+  i.addEventListener('pointermove', e => solto || !tocou || segue(e));
+  ['pointerup', 'pointercancel', 'change'].forEach(t => i.addEventListener(t, () => ((solto = true), (tocou = false), vai(alvo()))));
   const up = u => {
     const v = +i.value;
-    i.style.setProperty('--p', ((v - min) / (max - min)) * 100 + '%');
+    if (solto || !u) vai(alvo());
+    else {
+      tocou || vai(alvo());
+      tocou = true;
+    }
     o.textContent = fmt(v);
     i.setAttribute('aria-valuetext', fmt(v));
     on && on(v, u);
   };
-  i.addEventListener('input', () => up(true));
-  const e = h('div.rng', h('div', h('span.lab', label), o), i);
+  /* enquanto a faixa anda, o leitor de tela ouve só o valor dela; o resultado é lido quando ela para */
+  let quieto = 0;
+  i.addEventListener('input', () => {
+    const st = i.closest('.stage');
+    if (st && !QUIETO) {
+      $$('[aria-live=polite]', st).forEach(x => ((x._cala = true), x.setAttribute('aria-live', 'off')));
+      clearTimeout(quieto);
+      quieto = setTimeout(
+        () =>
+          $$('[aria-live=off]', st).forEach(x => {
+            if (!x._cala) return;
+            x._cala = false;
+            x.setAttribute('aria-live', 'polite');
+            x.contains(i) || x.contains(document.activeElement) || x.replaceChildren(...x.childNodes);
+          }),
+        450
+      );
+    }
+    up(true);
+  });
+  const e = h('div.rng', h('div', h('span.lab', label), o), faixa);
   e.input = i;
   e.refresh = () => up(false);
   Object.defineProperty(e, 'value', {
@@ -1027,7 +1119,14 @@ function range(label, { min = 0, max = 100, step = 1, value = 50, fmt = v => v, 
       up(false);
     }
   });
-  i.style.setProperty('--p', ((value - min) / (max - min)) * 100 + '%');
+  poe(q);
+  /* reserva a largura do maior valor: o cabeçalho não muda de altura no meio do arraste */
+  let maior = '';
+  for (let k = 0, n = Math.min(120, Math.round((max - min) / step) || 1); k <= n; k++) {
+    const x = String(fmt(+min + Math.round(((max - min) * k) / n / step) * step));
+    if (x.length > maior.length) maior = x;
+  }
+  o.dataset.maior = maior;
   o.textContent = fmt(value);
   return e;
 }

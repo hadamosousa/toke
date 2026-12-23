@@ -143,7 +143,7 @@ COURSE.push({
   s: 'O caminho da sua pergunta até a resposta',
   abre: [
     'Você escreve uma pergunta, aperta Enter e, dois segundos depois, aparece uma resposta em bom português. Entre uma coisa e outra acontece muita conta e quase nada do que se costuma imaginar. Ninguém abriu uma enciclopédia. Não havia uma frase pronta esperando do outro lado.',
-    'As sete lições deste módulo acompanham uma mensagem comum: “Cancelaram meu voo. Escreva um e-mail pedindo o reembolso.” Primeiro, que tipo de programa vai recebê-la e de onde ele veio. Depois, como ele escreve a resposta, em que pedaços corta a sua frase e o que mais tem à vista na hora de responder. Por último, qual modelo pega o serviço e quanto tempo passa pensando.',
+    'As sete lições desta unidade acompanham uma mensagem comum: “Cancelaram meu voo. Escreva um e-mail pedindo o reembolso.” Primeiro, que tipo de programa vai recebê-la e de onde ele veio. Depois, como ele escreve a resposta, em que pedaços corta a sua frase e o que mais tem à vista na hora de responder. Por último, qual modelo pega o serviço e quanto tempo passa pensando.',
     'Dá para usar IA sem saber nada disso, como se dirige sem entender de motor. O conhecimento faz falta no dia em que o carro começa a fazer um barulho estranho.'
   ],
   cor: '#01CFB5',
@@ -164,8 +164,8 @@ COURSE.push({
         {
           t: 'Ensine a máquina a separar frutas',
           p: [
-            'De cada fruta, a máquina recebe só dois números: a cor, medida por uma câmera, e o peso, medido por uma balança. O gosto azedo, que para você resolveria tudo, fica de fora, porque nenhum dos dois aparelhos sente gosto.',
-            'Ela começa com quatro exemplos, duas maçãs e dois limões. Quando chega uma fruta nova, procura no mapa os exemplos parecidos e arrisca um palpite.'
+            'De cada fruta, a máquina recebe só dois números: a cor, que uma câmera mede de 0 (verde) a 100 (vermelha), e o peso, medido por uma balança. O gosto azedo, que para você resolveria tudo, fica de fora, porque nenhum dos dois aparelhos sente gosto.',
+            'Ela começa com quatro exemplos, duas maçãs e dois limões, marcados no mapa abaixo dos botões. Quanto mais à direita, mais pesada a fruta; quanto mais alto, mais vermelha. A fruta nova entra como “?”, e a máquina aposta no que estiver mais perto.'
           ],
           w: (el, done) => {
             /* cada fruta: peso em gramas, cor de 0 (verde) a 100 (vermelha), 0 = maçã e 1 = limão */
@@ -291,7 +291,7 @@ COURSE.push({
               fruta.innerHTML = desenho(at);
               med.replaceChildren(
                 bars([
-                  ['Vermelho', at[1], tom(at[1]), nf(at[1])],
+                  ['Cor', at[1], tom(at[1]), nf(at[1])],
                   ['Peso', X(at[0]) * 100, 'var(--sky)', at[0] + ' g']
                 ])
               );
@@ -420,7 +420,7 @@ COURSE.push({
                 h('p.note', 'A explicação de cada círculo aparece aqui.')
               );
             const s = frag(
-              `<svg viewBox="0 0 320 306" style="width:min(100%,360px);margin:0 auto" role="group" aria-label="Quatro círculos aninhados">${R.map((r, i) => `<g role="button" tabindex="0" aria-label="${D[i][0]}" data-i="${i}" style="cursor:pointer"><circle cx="160" cy="${302 - r}" r="${r}" fill="${C[i]}" stroke="#fff" stroke-opacity="0" stroke-width="5"/><text x="160" y="${302 - 2 * r + (i === 3 ? 46 : 23)}" text-anchor="middle" fill="${i === 3 ? '#00173F' : '#fff'}" font-family="Montserrat,system-ui" font-weight="700" font-size="${i === 3 ? 13 : 12.5}">${['Inteligência artificial', 'Aprendizado de máquina', 'Aprendizado profundo', 'IA generativa'][i]}</text></g>`).join('')}</svg>`
+              `<svg viewBox="0 0 320 306" style="width:min(100%,360px);margin:0 auto" role="group" aria-label="Quatro círculos aninhados">${R.map((r, i) => `<g role="button" tabindex="0" aria-label="${D[i][0]}" data-i="${i}" style="cursor:pointer"><circle cx="160" cy="${302 - r}" r="${r}" fill="${C[i]}" stroke="#fff" stroke-opacity="0" stroke-width="5"/><text x="160" y="${302 - 2 * r + (i === 3 ? 46 : 23)}" text-anchor="middle" fill="${i === 3 ? '#00173F' : '#fff'}" font-family="Montserrat,system-ui" font-weight="700" font-size="${i === 3 ? 11.5 : 12.5}">${['Inteligência artificial', 'Aprendizado de máquina', 'Aprendizado profundo', 'IA generativa'][i]}</text></g>`).join('')}</svg>`
             );
             $$('g', s).forEach(g => {
               const go = () => {
@@ -509,7 +509,7 @@ COURSE.push({
           veja: 'Todos se anunciam como inteligentes. A explicação de cada encaixe mostra o que separa um do outro.',
           ok: [
             'Se o alarme não tocou, existe um motivo, e dá para abrir o programa e encontrá-lo. No banco a conversa é outra: ninguém aponta a linha que barrou a sua compra, só dá para dizer que ela se parecia com fraudes antigas. Quem desenhou o sistema sabia que ele erraria uma parte das vezes, e por isso você recebe aquela mensagem perguntando se foi você.',
-            'No texto gerado não há nota de suspeita nem mensagem perguntando se foi você. O erro chega no meio da frase, e quem lê é que precisa achá-lo. O módulo 4 ensina onde procurar.'
+            'No texto gerado não há nota de suspeita nem mensagem perguntando se foi você. O erro chega no meio da frase, e quem lê é que precisa achá-lo. A unidade 4 ensina onde procurar.'
           ]
         }
       ],
@@ -533,7 +533,7 @@ COURSE.push({
           t: 'De 1906 até hoje em oito paradas',
           p: [
             'A primeira parada é um matemático russo contando vogais num romance. A última é o aplicativo do seu celular.',
-            'Nos anos 1960, alguém escreve à mão tudo o que ela deve responder. De 2012 em diante, ela tira isso de exemplos, e a quantidade de exemplos não para de crescer.'
+            'Nos anos 1960, alguém escreve à mão tudo o que a máquina deve responder. De 2012 em diante, a máquina tira isso de exemplos, e a quantidade deles não para de crescer.'
           ],
           w: 'time',
           d: {
@@ -561,7 +561,7 @@ COURSE.push({
               {
                 y: '2015',
                 t: 'Modelos de difusão',
-                d: 'Estraga-se uma foto com chiado, aos poucos, e o modelo treina para desfazer o estrago. Depois ele recebe só o chiado e “restaura” uma imagem que nunca existiu. O módulo 3 mostra isso acontecendo.'
+                d: 'Estraga-se uma foto com chiado, aos poucos, e o modelo treina para desfazer o estrago. Depois ele recebe só o chiado e “restaura” uma imagem que nunca existiu. A unidade 3 mostra isso acontecendo.'
               },
               {
                 y: '2017',
@@ -1324,13 +1324,12 @@ COURSE.push({
           w: (el, done) => {
             const v = h('div.stack');
             const S0 = ['um bilhete', 'um e-mail', 'um artigo', 'um relatório', 'um livro', 'uma coleção de livros'];
-            let lo = 9,
-              hi = 0;
+            let foi = false;
             const calc = k => {
               const w = Math.round((30 * Math.pow(10, k / 20)) / 10) * 10,
                 t = Math.round(w * 1.5);
               const i = w < 80 ? 0 : w < 600 ? 1 : w < 4000 ? 2 : w < 30000 ? 3 : w < 150000 ? 4 : 5;
-              v.innerHTML = `<div class="stats"><div class="box"><b>${nf(w)}</b><br><span>palavras</span></div><div class="box"><b>≈ ${nf(t)}</b><br><span>tokens em português</span></div><div class="box"><b style="font-size:1.05rem">${S0[i]}</b><br><span>equivale a</span></div></div>`;
+              v.innerHTML = `<div class="stats"><div class="box"><b>${nf(w)}</b><br><span>palavras</span></div><div class="box"><b>≈ ${nf(t)}</b><br><span>tokens em português</span></div><div class="box"><b style="font-size:1.05rem">${S0[i]}</b><br><span>tem tamanho parecido</span></div></div>`;
               b.set([
                 [
                   'Janela 200 mil',
@@ -1345,10 +1344,9 @@ COURSE.push({
                   t > 1e6 ? 'não cabe' : nf(t / 10000, t < 100000 ? 1 : 0) + '%'
                 ]
               ]);
-              lo = Math.min(lo, k / 10);
-              hi = Math.max(hi, k / 10);
-              falta(done, hi - lo > 5 ? '' : 'Falta chegar à coleção de livros');
-              if (hi - lo > 5) done();
+              foi = foi || i === 5;
+              falta(done, foi ? '' : 'Falta chegar à coleção de livros');
+              if (foi) done();
             };
             const b = bars([
               ['a', 0],
@@ -1358,7 +1356,7 @@ COURSE.push({
               range('Tamanho do texto', {
                 min: 0,
                 max: 88,
-                value: 30,
+                value: 0,
                 fmt: k => nf(Math.round((30 * Math.pow(10, k / 20)) / 10) * 10) + ' palavras',
                 on: calc
               }),
@@ -1366,7 +1364,7 @@ COURSE.push({
               h('span.lab', 'Quanto ocupa da janela de contexto'),
               b
             );
-            calc(30);
+            calc(0);
             b.style.setProperty('--x', 0);
           },
           faz: 'Arraste o controle do bilhete até a coleção de livros.',
@@ -1844,7 +1842,7 @@ COURSE.push({
                   up();
                 }
               }),
-              range('Volume e economia', {
+              range('Quantas vezes vai se repetir', {
                 value: 50,
                 fmt: x => (x < 34 ? 'uma vez só' : x < 67 ? 'algumas vezes' : 'milhares de vezes'),
                 on: x => {
@@ -1852,6 +1850,7 @@ COURSE.push({
                   up();
                 }
               }),
+              h('span.lab', 'Quanto cada perfil combina com o seu caso (ilustrativo)'),
               b,
               out
             );
@@ -2025,8 +2024,7 @@ COURSE.push({
         {
           t: 'Diga o que torna a resposta boa',
           p: [
-            'Em conta gratuita o botão muda de lugar. No ChatGPT, dá para pedir mais raciocínio numa mensagem por vez, junto da caixa de texto ou no menu “+”. No Gemini, os níveis valem para todos desde outubro de 2026. No Claude, a página de ajuda não diz se a conta gratuita tem o ajuste.',
-            'Com botão ou sem ele, o modelo precisa saber o que verificar enquanto rascunha, e quem define isso é você, no pedido.'
+            'O botão de pensar mais muda de lugar em cada aplicativo e pode nem aparecer na conta gratuita. Com botão ou sem ele, o modelo precisa saber o que verificar enquanto rascunha, e quem define isso é você, no pedido.'
           ],
           w: 'wipe',
           d: {
@@ -2041,6 +2039,10 @@ COURSE.push({
           ok: [
             'O primeiro pedido deixou o modelo escolher o critério, e ele ficou com o que mais aparece em comparações, o preço. O segundo deu três medidas e uma ordem: comparar, apontar o que falta, recomendar. A recomendação saiu depois das contas.',
             '“Pense bastante” aumenta o rascunho sem dizer o que pôr nele. Critério diz. Para achar o seu, imagine a resposta que deixaria você irritado e escreva o contrário no pedido. Se o medo é um orçamento que esquece o frete, peça o preço com o frete.'
+          ],
+          deep: [
+            'Onde fica o botão na conta gratuita',
+            '<p>No ChatGPT, dá para pedir mais raciocínio numa mensagem por vez, junto da caixa de texto ou no menu “+”. No Gemini, os níveis valem para todos desde outubro de 2026. No Claude, a página de ajuda não diz se a conta gratuita tem o ajuste.</p>'
           ]
         }
       ],
@@ -2053,7 +2055,7 @@ COURSE.push({
     {
       t: 'O regulamento que a IA esqueceu',
       p: [
-        'Você colou o regulamento da companhia, com oitenta páginas, no começo de uma conversa. Trinta mensagens depois, pergunta de novo o prazo de reembolso, e a resposta não bate com a primeira. O que você faz?'
+        'Você colou o regulamento da companhia, com oitenta páginas, no começo de uma conversa. Trinta mensagens depois, o aplicativo avisa que resumiu o começo da conversa para abrir espaço. Você pergunta de novo o prazo de reembolso, e a resposta não bate com a primeira. O que você faz?'
       ],
       w: 'mcq',
       d: {

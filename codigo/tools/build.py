@@ -14,10 +14,10 @@ def wr(f,t):
     with open(f,'w',encoding='utf-8',newline='\n') as x:x.write(t)
 b64=lambda f:base64.b64encode(rd(f,'rb')).decode()
 JS=['core','memoria','retratos','tres','bonecos','acessorios','bau','art','cenas','glossario','widgets','m1','m2','m3','m4','m5','m6','sources','cursos','resources','estudio','economia','plataforma','ongs','social','mundo','trilha','loja','app']
-CSS=[f for f in ('style','movimento','plataforma','trilha','social') if os.path.exists(S+f+'.css')]
+CSS=[f for f in ('style','movimento','plataforma','trilha','social','acabamento') if os.path.exists(S+f+'.css')]
 T='Toke: aprenda IA do zero';CURTO='Toke';COR='#00205B'
 DESC='Curso interativo e gratuito de inteligência artificial em português: 29 lições práticas, prompts, skills e plugins prontos. Funciona sem internet.'
-BUSCA='Curso interativo de inteligência artificial em português, com 29 lições curtas em seis módulos e uma avaliação por módulo. A pessoa arrasta, ordena e compara peças para entender como a IA funciona, copia prompts prontos na Central de Recursos e acompanha o próprio progresso. Fundo azul-marinho, peças claras e um mascote verde chamado Toke. Também conhecido como trilha, aula ou aplicativo para aprender IA.'
+BUSCA='Curso interativo de inteligência artificial em português, com 29 lições curtas em seis unidades e uma avaliação por unidade. A pessoa arrasta, ordena e compara peças para entender como a IA funciona, copia prompts prontos na Central de Recursos e acompanha o próprio progresso. Fundo azul-marinho, peças claras e um mascote verde chamado Toke. Também conhecido como trilha, aula ou aplicativo para aprender IA.'
 BG='<div id="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><svg viewBox="0 0 760 760" fill="none"><g stroke="#6DB3FF" stroke-opacity=".28"><circle cx="380" cy="380" r="190"/><circle cx="380" cy="380" r="250"/><circle cx="380" cy="380" r="310"/><circle cx="380" cy="380" r="370"/></g><path d="M150 460a250 250 0 00150 157" stroke="#01CFB5" stroke-width="9" stroke-linecap="round"/><path d="M92 260a310 310 0 00-18 190" stroke="#407EC9" stroke-width="9" stroke-linecap="round"/></svg></div>'
 
 if os.environ.get('RETRATOS') or not os.path.exists(S+'retratos.js'):subprocess.run(['node',R+'/tools/retratos.js'],check=True)
@@ -43,6 +43,9 @@ css=font+'\n'+compacta(css,'css').strip()
 # As fotos das ONGs entram no arquivo: nada é buscado na internet
 fotos={f:'data:image/jpeg;base64,'+b64(S+'ongs/'+f) for f in sorted(os.listdir(S+'ongs')) if f.endswith('.jpg')}
 js='const FOTO_ONG='+json.dumps(fotos)+';\n'+compacta('\n'.join(rd(S+f+'.js') for f in JS),'js')
+# Tudo divide um escopo só: um nome repetido em dois arquivos impede o curso de abrir
+q=subprocess.run(['node','--check','-'],input=js,capture_output=True,text=True,encoding='utf-8')
+if q.returncode:raise SystemExit('O JavaScript não abre:\n'+'\n'.join(l[:300] for l in q.stderr.splitlines()[:6]))
 
 END=os.environ.get('ENDERECO') or (rd(S+'endereco.txt').strip() if os.path.exists(S+'endereco.txt') else '')
 if END and not re.fullmatch(r'https://[^\s"<>]+',END):raise SystemExit('ENDERECO precisa começar com https://')

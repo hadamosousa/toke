@@ -79,9 +79,9 @@ async function completo(b, f) {
         DB.cards[l.id] = [...Array(k).keys()];
         delete DB.meio[l.id];
         location.hash = 'trilha';
-        await dorme(6);
+        for (let i = 0; i < 200 && document.querySelector('.lesson'); i++) await dorme(5);
         location.hash = l.id;
-        await dorme(12);
+        for (let i = 0; i < 200 && !document.querySelector('.lesson h2'); i++) await dorme(5);
         const h = document.querySelector('.lesson .lbody:not([inert]) h2'),
           quer = k < l.cards.length ? l.cards[k].t : 'Concluir lição',
           tem = k < l.cards.length ? h && h.textContent : (document.querySelector('.lesson .main') || {}).textContent;

@@ -43,7 +43,7 @@ COURSE.push({
   s: 'Claude Code, conexões e Skills, e que chave dar a cada um',
   abre: [
     'Até aqui a IA escreveu e você fez. Ela sugeriu nomes para os arquivos, você renomeou. Ela redigiu o e-mail, você abriu o correio, colou e enviou. A última parte ficou sempre na sua mão, e muito erro morreu ali, porque para colar um texto você acaba lendo.',
-    'Os programas deste módulo fazem também a última parte. O Claude Code mexe nas suas pastas. Os conectores abrem a sua agenda e o seu e-mail. As Skills guardam o seu jeito de fazer uma tarefa, para você não ter de explicar tudo de novo na semana que vem.',
+    'Os programas desta unidade fazem também a última parte. O Claude Code mexe nas suas pastas. Os conectores abrem a sua agenda e o seu e-mail. As Skills guardam o seu jeito de fazer uma tarefa, para você não ter de explicar tudo de novo na semana que vem.',
     'O que cada um exige, em dezembro de 2026: o Claude Code pede computador e plano pago. Conectores, plugins e Skills funcionam também na conta gratuita. Você liga ou instala uma vez em claude.ai, pelo navegador, e depois usa no aplicativo do celular. Quem só tem o celular e não paga nada consegue fazer todos os exercícios daqui e as tarefas do fim de cada lição.',
     'Os exemplos são do Claude, mas Google e OpenAI têm programas parecidos, e a dúvida é a mesma em todos. Que chaves você entrega, e como fica sabendo o que foi feito com elas?'
   ],
@@ -395,7 +395,7 @@ COURSE.push({
             ]
           },
           faz: 'Abra pelo menos quatro das seis cartas. A do cadeado deve ser uma delas.',
-          veja: 'Cada carta parte de um problema e diz o que resolve. Conte em quantas o pacote inteiro seria sobra.',
+          veja: 'Cinco cartas dizem o que resolve cada problema, e a do cadeado traz um aviso. Conte em quantas o pacote inteiro seria sobra.',
           ok: [
             '“Eu instalo, testo e, se for ruim, tiro.” O postmark-mcp passaria no teste. Ele enviava os e-mails direitinho, e nas quinze primeiras versões nem havia o que achar. A pista estava fora do programa, em quem assinava: alguém sem ligação com o serviço de verdade.',
             'Por isso, instale da lista oficial, que passa por uma checagem automática de segurança. O que vem de um link ou de um arquivo enviado por alguém não passa. A página de cada plugin mostra o que há dentro antes do botão de adicionar. Veja quem publica e compare o que ele alcança com o que promete: um tradutor não precisa ler a sua agenda. O cuidado dobra no Claude Code, onde um plugin roda com o mesmo poder que você tem no computador. Instale um, use por uma semana e remova se não fez falta.'

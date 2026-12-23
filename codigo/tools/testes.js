@@ -21,7 +21,7 @@ for (const [n, o] of [
   ['computador 1280', { w: 1280, h: 800, semente: 11 }]
 ])
   for (const mod of [1, 2, 3, 4, 5, 6]) T.push([`percurso ${n}, módulo ${mod}`, (b, f) => percorre(b, f, { ...o, mod })]);
-for (const m of ['versao1', 'pessoa', 'acesso', 'retoma', 'estudio', 'jornada', 'aplicativo', 'social', 'claude', 'cursos'])
+for (const m of ['versao1', 'pessoa', 'acesso', 'retoma', 'estudio', 'jornada', 'aplicativo', 'social', 'claude', 'cursos', 'estado'])
   if (require('fs').existsSync(`${__dirname}/t/${m}.js`)) junta(require('./t/' + m));
 
 /* tarefa cortada pelo prazo deixa promessas penduradas; elas não podem derrubar a suíte */
