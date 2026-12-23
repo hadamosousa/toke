@@ -1,7 +1,7 @@
 /* Energias, baús e acessórios.
    DB.xp      energias ganhas estudando. Só cresce, e é o que define o nível
    DB.baus    { id do baú: dia em que foi aberto }
-   DB.compras { id da peça: quanto custou }
+   DB.compras { id da peça, ou 'mod-' + id da unidade: quanto custou }
    DB.inv     peças desbloqueadas por baú, compra ou herdadas de antes de existir baú
    O saldo é sempre calculado: xp + bônus dos baús abertos - compras. Não há contador para dessincronizar. */
 const ECO = (() => {
@@ -67,6 +67,16 @@ const ECO = (() => {
     save();
     return true;
   };
+  /* Unidade futura: abre por um preço único, o que duas ou três lições rendem.
+     Fica em DB.compras como 'mod-m4', então saldo, cópia de segurança e união entre aparelhos já a conhecem */
+  const PRECO_UNIDADE = 150;
+  const pagou = m => !!DB.compras['mod-' + m.id];
+  const abreUnidade = m => {
+    if (pagou(m) || saldo() < PRECO_UNIDADE) return false;
+    DB.compras['mod-' + m.id] = PRECO_UNIDADE;
+    save();
+    return true;
+  };
   const faltam = () => Object.keys(LOJA).filter(id => !tem(id));
   /* Baú Surpresa: uma peça da loja, sem repetição, por três quartos do preço médio do que falta */
   const precoSurpresa = () => {
@@ -90,5 +100,5 @@ const ECO = (() => {
     Object.values(DB.look || {}).forEach(id => id && ACS.POR[id] && !PADRAO.has(id) && guardaPeca(id));
   };
   ajeita();
-  return { PADRAO, TIPO, BAUS, LOJA, tem, raro, saldo, origem, estado, abre, compra, faltam, precoSurpresa, surpresa, veste, ajeita, feita };
+  return { PADRAO, TIPO, BAUS, LOJA, tem, raro, saldo, origem, estado, abre, compra, PRECO_UNIDADE, pagou, abreUnidade, faltam, precoSurpresa, surpresa, veste, ajeita, feita };
 })();

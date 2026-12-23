@@ -349,7 +349,7 @@ const SRC = {
     [
       'Google Cloud',
       'Introduction to Generative AI',
-      'https://www.cloudskillsboost.google/course_templates/536',
+      'https://www.skills.google/course_templates/536',
       'Cerca de 45 minutos, de graça e com teste no final, bom para fechar os fundamentos de uma vez.'
     ],
     [
@@ -361,7 +361,7 @@ const SRC = {
     [
       'Fundação Bradesco',
       'Escola Virtual',
-      'https://www.ev.org.br/',
+      'https://www.ev.org.br/areas-de-interesse/inteligencia-artificial',
       'Cursos gratuitos em português, com certificado. Busque por FluêncIA em Inteligência Artificial, feito com a Microsoft.'
     ]
   ],

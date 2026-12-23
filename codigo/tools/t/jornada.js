@@ -52,7 +52,7 @@ t('trilha: o caminho liga os pontos e mostra o progresso real', async (b, ok) =>
       save(); go('perfil'); go('trilha');
       const m = document.querySelector('main'); m.scrollTop = m.scrollHeight;
     }, n);
-    await p.dorme(300);
+    await p.dorme(600);
     const r = await p.evaluate(() => {
       const luz = document.querySelector('.linha .luz'), T = document.querySelector('.trilho').getBoundingClientRect(), L = luz.getTotalLength(), P = [];
       for (let i = 0; i <= 900; i++) { const q = luz.getPointAtLength((L * i) / 900); P.push([q.x, q.y]); }

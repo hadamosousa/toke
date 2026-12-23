@@ -6,7 +6,7 @@ const TABS = [
   ['perfil', 'Perfil', 'user']
 ];
 /* telas sem botão próprio na barra: qual botão fica aceso */
-const FORA = { iniciativas: 'perfil' };
+const FORA = { iniciativas: 'perfil', cursos: 'fontes' };
 const LESSONS = COURSE.flatMap(m => m.lessons.map(l => Object.assign(l, { m })));
 const STEPS = COURSE.flatMap(m => [
   ...m.lessons.map(l => ({ id: l.id, t: l.t, m, l })),
@@ -14,6 +14,11 @@ const STEPS = COURSE.flatMap(m => [
 ]);
 const isDone = s => (s.q ? !!DB.quiz[s.m.id] : !!DB.done[s.id]);
 const nextStep = () => STEPS.find(s => !isDone(s));
+/* o que o botão Continuar oferece: quem abriu uma unidade com energias segue nela até o fim */
+const seguinte = () => {
+  const a = STEPS.find(s => s.id === DB.ult);
+  return (a && ECO.pagou(a.m) && STEPS.find(s => s.m === a.m && !isDone(s))) || nextStep();
+};
 /* missão deixada pela metade: a última aberta que ainda não foi concluída, com a posição em que parou */
 const parada = () => {
   const s = STEPS.find(s => s.id === DB.ult && !isDone(s)),
@@ -133,7 +138,7 @@ function render(r = route(), from) {
     fechaNo && fechaNo(true);
     MUNDO.mostra(tab === 'trilha');
     app.dataset.tela = tab;
-    ({ trilha: vTrail, recursos: vRes, fontes: vSrc, perfil: vMe, iniciativas: vIniciativas })[tab]();
+    ({ trilha: vTrail, recursos: vRes, fontes: vSrc, perfil: vMe, iniciativas: vIniciativas, cursos: vCursos })[tab]();
     main.scrollTop = scrolls[tab] || 0;
     if (TR) {
       TR.mede();
@@ -1260,6 +1265,26 @@ const srcList = id =>
       h('a.src', { href: u, target: '_blank', rel: 'noopener' }, h('b', t), h('em', a), h('small', d), h('span', { html: I.out }))
     )
   );
+/* a aba Fontes tem duas partes: os materiais do curso e os cursos gratuitos */
+const partes = qual =>
+  h(
+    'div.seg.partes',
+    { role: 'group', 'aria-label': 'O que ver em Fontes' },
+    [
+      ['cursos', 'Cursos gratuitos'],
+      ['fontes', 'Materiais do curso']
+    ].map(([r, t]) => h('button.chip', { 'aria-pressed': String(r === qual), onclick: () => r !== qual && go(r) }, t))
+  );
+function vCursos() {
+  main.replaceChildren(
+    h(
+      'div.wrap.w',
+      h('div.vh', h('h1', 'Fontes'), h('p', `${CURSOS.length} cursos gratuitos sobre IA, com certificado ou selo digital também gratuito. O botão abre a página oficial.`)),
+      partes('cursos'),
+      painelCursos()
+    )
+  );
+}
 function vSrc() {
   main.replaceChildren(
     h(
@@ -1272,6 +1297,7 @@ function vSrc() {
           'Este curso reúne, traduz e explica 61 materiais de Anthropic, OpenAI, Google, MIT, Stanford, Adobe, Runway, Perplexity, NEJM AI, DeepLearning.AI e outras referências. Os links abrem o original, quase sempre em inglês.'
         )
       ),
+      partes('fontes'),
       COURSE.map((m, i) =>
         h(
           'details.group',
@@ -1420,7 +1446,8 @@ function vMe() {
       ),
       secSocial(sw),
       h('p.note', { style: { margin: '18px 0 6px' } }, 'Seu nome, avatar e progresso ficam só neste navegador. Nada é enviado.'),
-      h('button.btn.sm.ghost', { style: { paddingLeft: 0 }, onclick: reset }, 'Apagar meu progresso')
+      h('button.btn.sm.ghost', { style: { paddingLeft: 0 }, onclick: reset }, 'Apagar meu progresso'),
+      h('p.note.autor', 'Criado por ', h('a', { href: 'https://www.instagram.com/_hadamo/', target: '_blank', rel: 'noopener' }, '@_hadamo'), ', no Instagram.')
     )
   );
 }

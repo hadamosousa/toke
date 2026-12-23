@@ -1,5 +1,5 @@
 /* Guarda o curso no aparelho, abre sem esperar a rede e troca de versão sem prender ninguém na antiga */
-const V = '1e47186867',
+const V = 'c6514525a5',
   C = 'toke-' + V,
   F = ['manifest.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'icons/favicon.svg', 'icons/icon-192x192.png', 'icons/icon-512x512.png', 'icons/icon-maskable-512x512.png'];
 const novo = u => fetch(new Request(u, { cache: 'reload' }));

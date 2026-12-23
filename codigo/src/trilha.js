@@ -9,8 +9,10 @@ const ring = (p, c) =>
 /* aberta na trilha: feita, a primeira, a que vem depois de uma feita, ou uma que a pessoa já começou */
 const livre = s => {
   const i = STEPS.indexOf(s);
-  return isDone(s) || !i || isDone(STEPS[i - 1]) || !!DB.meio[s.id] || !!(DB.cards[s.id] || []).length;
+  return isDone(s) || !i || isDone(STEPS[i - 1]) || (ECO.pagou(s.m) && STEPS[i - 1].m !== s.m) || !!DB.meio[s.id] || !!(DB.cards[s.id] || []).length;
 };
+/* unidade que ainda não chegou a vez: nada nela está aberto */
+const futura = m => !STEPS.some(s => s.m === m && livre(s));
 /* o que a missão ainda pode render */
 const vale = s => (isDone(s) ? 0 : s.q ? s.m.quiz.length * 25 : 30 + s.l.cards.filter((_, k) => !(DB.cards[s.id] || []).includes(k)).length * 10);
 const un = s => COURSE.indexOf(s.m) + 1;
@@ -18,15 +20,22 @@ const energia = (n, dep = '') => h('span.en', h('span', { html: I.bolt }), nf(n)
 
 function vTrail() {
   const meia = parada(),
-    n = meia ? meia.s : nextStep(),
+    n = meia ? meia.s : seguinte(),
     prox = nextStep(),
     L0 = lvl(),
     first = !Object.keys(DB.done).length,
     pontos = [];
-  const uniT = h('b'),
-    uniN = h('span'),
-    uniA = h('span.an'),
-    uni = h('div.uni', { 'aria-hidden': 'true' }, h('div', uniN, uniT), uniA),
+  /* Os seis cabeçalhos já ficam prontos, um sobre o outro, e a rolagem só alterna qual aparece.
+     Trocar texto no meio da rolagem faz o Safari recalcular a página toda e segurar o quadro */
+  const faces = COURSE.map((m, i) =>
+      h(
+        'div.face',
+        { style: { '--ac': m.cor, '--tom': BIOMA[i].tom, visibility: i ? 'hidden' : '' } },
+        h('div', h('span', `Unidade ${i + 1} · ${BIOMA[i].n}`), h('b', m.t)),
+        h('span.an', { html: ring(modPct(m), m.cor) })
+      )
+    ),
+    uni = h('div.uni', { 'aria-hidden': 'true' }, faces),
     trilho = h('div.trilho'),
     linha = frag('<svg class="linha" aria-hidden="true"><path class="borda"/><path class="leito"/><path class="tracos"/><path class="aura"/><path class="luz"/></svg>'),
     pulso = h('i.pulso', { 'aria-hidden': 'true' }),
@@ -102,7 +111,7 @@ function vTrail() {
             h('span.n', b.n, h('small', est === 'aberto' ? 'Aberto' : est === 'pronto' ? 'Toque para abrir' : 'Bloqueado'))
           );
         const lin = String(path.childElementCount - $$('.poste', path).length + 1);
-        path.append(c, h('span.poste.marco', { 'aria-hidden': 'true', style: { gridRow: lin, [xb > 50 ? 'right' : 'left']: '3%' } }, h('i')));
+        path.append(c, h('span.poste', { 'aria-hidden': 'true', style: { gridRow: lin, [xb > 50 ? 'right' : 'left']: '3%' } }, h('i')));
         pontos.push({ e: c, k: $('.cx', c), x: xb, b });
       });
     });
@@ -110,13 +119,14 @@ function vTrail() {
       'section.mod',
       { style: { '--ac': m.cor, '--tom': BIOMA[mi].tom }, 'aria-label': `Unidade ${mi + 1}: ${m.t}` },
       h(
-        'header.marco',
+        'header',
         cena(m.id),
         h('p.lugar', `Unidade ${mi + 1}`, h('b', BIOMA[mi].n)),
         h('h2', m.t),
         frag(ring(modPct(m), m.cor)),
         h('p', m.s),
-        h('p.conto', BIOMA[mi].h)
+        h('p.conto', BIOMA[mi].h),
+        futura(m) && h('button.btn.sm.abre', { onclick: () => abreAntes(m) }, 'Abrir agora por ', energia(ECO.PRECO_UNIDADE))
       ),
       path
     );
@@ -181,19 +191,13 @@ function vTrail() {
     });
     tops = secs.map(s => s.getBoundingClientRect().top - m.top + rola0());
     MUNDO.mede(tops, main.scrollHeight, alto);
-    acende(ACESO || 0, true);
+    /* A luz chega pronta. Só cresce na volta de uma missão concluída, com a página parada:
+       crescer junto com a rolagem repinta o caminho inteiro a cada quadro */
+    const antes = ACESO === null ? prog : Math.min(ACESO, prog);
+    acende(antes, true);
+    antes < prog && setTimeout(() => trilho.isConnected && acende(prog), 350);
     rola();
   };
-  const naAltura = y => {
-    let a = 0,
-      b = Q.length - 1;
-    while (a < b) {
-      const c = (a + b) >> 1;
-      Q[c][1] < y ? (a = c + 1) : (b = c);
-    }
-    return Q[a] || [0, 0, 0];
-  };
-  /* a luz avança com a rolagem até o progresso real, e não apaga na volta */
   let aceso = 0;
   const acende = (v, ja) => {
     aceso = Math.min(v, prog);
@@ -207,22 +211,13 @@ function vTrail() {
     if (!Q.length || !trilho.isConnected) return;
     const y = rola0();
     MUNDO.anda(y);
-    const alvo = Math.min(prog, naAltura(y - base + alto * 0.82)[2]);
-    if (alvo > aceso + 0.5) acende(alvo);
     uni.classList.toggle('fixa', uni.getBoundingClientRect().top - trilho.getBoundingClientRect().top > -uni.offsetHeight - 10);
     let u = 0;
     tops.forEach((t, i) => t <= y + 96 && (u = i));
     if (u !== unAtual) {
-      const antes = unAtual;
       unAtual = u;
-      const m = COURSE[u];
-      uni.style.setProperty('--ac', m.cor);
-      uni.style.setProperty('--tom', BIOMA[u].tom);
       uni.dataset.u = u + 1;
-      uniN.textContent = `Unidade ${u + 1} · ${BIOMA[u].n}`;
-      uniT.textContent = m.t;
-      uniA.innerHTML = ring(modPct(m), m.cor);
-      antes >= 0 && [uniN, uniT].forEach(e => fade(e, 0, 1, 260));
+      faces.forEach((f, i) => (f.style.visibility = i === u ? '' : 'hidden'));
     }
     const at = n && pontos.find(q => q.s === n);
     if (at) {
@@ -292,12 +287,6 @@ function vTrail() {
     ),
     ir
   );
-  /* marcos que reagem ao entrar na tela */
-  const M = $$('.marco', trilho);
-  if (window.IntersectionObserver && !calm()) {
-    const o = new IntersectionObserver(l => l.forEach(e => e.isIntersecting && (e.target.classList.add('viu'), o.unobserve(e.target))), { root: main, rootMargin: '0px 0px -12% 0px' });
-    M.forEach(e => o.observe(e));
-  } else M.forEach(e => e.classList.add('viu'));
   let quadro = 0;
   if (window.ResizeObserver) {
     let w0 = '';
@@ -327,12 +316,51 @@ function vTrail() {
 }
 
 /* ---------- Missão bloqueada ---------- */
+/* Quem não quer esperar abre a unidade com energias. A ordem dentro dela continua valendo */
+function abreAntes(m) {
+  const n = COURSE.indexOf(m) + 1,
+    falta = ECO.PRECO_UNIDADE - ECO.saldo(),
+    a = nextStep();
+  sheet(
+    (box, close) =>
+      box.append(
+        h('h2', { style: { paddingRight: '44px' } }, `Abrir a unidade ${n} agora`),
+        h(
+          'div.stack',
+          { style: { gap: '14px', marginTop: '10px' } },
+          h('p', `“${m.t}” abre pela primeira lição, e as outras seguem em ordem. As unidades anteriores continuam onde estão, para fazer quando quiser.`),
+          h('p.note', `Você tem ${nf(ECO.saldo())} energias. Gastar não baixa o seu nível.`),
+          h(
+            'button.btn' + (falta > 0 ? '' : '.go'),
+            {
+              disabled: falta > 0,
+              onclick: () => {
+                if (!ECO.abreUnidade(m)) return;
+                S.win();
+                close();
+                render();
+                const e = $(`.node[data-id="${m.lessons[0].id}"]`, main);
+                e.scrollIntoView({ block: 'center' });
+                /* depois da janela, que ao fechar devolve o foco a um botão de mesmo texto */
+                setTimeout(() => e.focus({ preventScroll: true }), 40);
+                toast(`Unidade ${n} aberta. Comece por “${m.lessons[0].t}”.`);
+              }
+            },
+            falta > 0 ? ['Faltam ', energia(falta)] : ['Abrir por ', energia(ECO.PRECO_UNIDADE)]
+          ),
+          h('p.note', `Ou siga o caminho, de graça: ela abre quando você concluir a unidade ${n - 1}. ` + (a ? `A próxima missão é “${a.t}”${a.q ? ', da unidade ' + un(a) : ''}.` : ''))
+        )
+      ),
+    { label: `Abrir a unidade ${n}` }
+  );
+}
 function presa(s, e) {
   nope(e);
   S.no();
+  if (futura(s.m)) return abreAntes(s.m);
   const a = STEPS[STEPS.indexOf(s) - 1],
     /* a primeira que falta, e não só a vizinha */
-    f = STEPS.find(x => !isDone(x)) || a;
+    f = STEPS.find(x => !isDone(x) && (!ECO.pagou(s.m) || x.m === s.m)) || a;
   toast(f === a ? `Bloqueada. Antes, faça “${a.t}”${a.q ? ' da unidade ' + un(a) : ''}.` : `Bloqueada. O caminho continua em “${f.t}”, na unidade ${un(f)}.`);
 }
 function tocaBau(b, e) {

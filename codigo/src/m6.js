@@ -298,6 +298,7 @@ COURSE.push({
           t: 'O que sai de graça em cada curso',
           p: [
             '“Gratuito” pode valer para a aula, para o exercício corrigido ou para o certificado. Muita página anuncia a primeira parte em letra grande e conta o preço da terceira quando você já terminou.',
+            'As cartas trazem seis exemplos. A lista completa, com o link oficial de cada curso que dá certificado ou selo sem cobrar, está na aba Fontes, em <a href="#cursos">Cursos gratuitos</a>.',
             '<span class="fact">Preços, idiomas e certificados conferidos em dezembro de 2026. Podem mudar.</span>'
           ],
           w: 'flip',
@@ -326,7 +327,7 @@ COURSE.push({
                 t: 'AI Fluency e outros',
                 i: 'diploma',
                 m: 'Claude Academy, da Anthropic | em inglês',
-                b: '<p>Dá para ver os cursos sem criar conta. Com conta, você acompanha o progresso e recebe um selo ao concluir. As provas de certificação são outra coisa, e pagas.</p>'
+                b: '<p>Dá para ver os cursos sem criar conta. Com uma conta grátis, você guarda o progresso e recebe um selo ao passar nos testes. As provas de certificação são outra coisa, e pagas.</p>'
               },
               {
                 t: 'OpenAI Academy',

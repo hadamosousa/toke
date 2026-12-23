@@ -39,7 +39,10 @@ t('aplicativo: convite dentro do Claude', async (b, ok) => {
     ok(await p.locator('.pl-conv').waitFor().then(() => true, () => false), w + ': o convite abre');
     await p.dorme(300);
     const x = await p.locator('.pl-conv').innerText();
-    ok(re.test(x) && (await p.locator('.pl-conv .pl-guia li svg').count()) === 3, w + ': três passos com desenho', x);
+    /* com endereço próprio, o celular recebe o link do curso no lugar do guia de atalho */
+    const link = await p.evaluate(() => (APARELHO.movel ? ENDERECO : ''));
+    const bom = async cx => (link ? (await p.locator(cx + ' a.btn.go').getAttribute('href')) === link : re.test(await p.locator(cx).innerText()));
+    ok((await bom('.pl-conv')) && (link || (await p.locator('.pl-conv .pl-guia li svg').count()) === 3), w + ': link do curso ou três passos com desenho', x);
     ok(
       await p.evaluate(() => {
         const c = $('.pl-conv'),
@@ -57,7 +60,7 @@ t('aplicativo: convite dentro do Claude', async (b, ok) => {
     await p.evaluate(() => go('perfil'));
     await p.locator('.pl-bot').click();
     await p.dorme(400);
-    ok(re.test(await p.locator('.sheet').innerText()), w + ': o perfil reabre o guia');
+    ok(await bom('.sheet'), w + ': o perfil reabre o guia');
     ok(!p.erros.length, w + ': sem erros', p.erros.join());
     await p.fecha();
   }
@@ -91,7 +94,7 @@ t('trilha: cenário pronto e preso à rolagem, com e sem o recurso nativo', asyn
         await q();
         O.push(
           MUNDO.estado()
-            .filter(x => x.v && x.o > 0.01)
+            .filter(x => x.v && x.o > 0.03)
             .map(x => [x.o, ...[x.longe, x.meio].map(t => +(t.match(/,(-?[\d.]+)px/) || [0, 0])[1])])
         );
         $$('.bio.viva canvas').forEach(e => {

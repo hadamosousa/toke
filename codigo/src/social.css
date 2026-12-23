@@ -123,6 +123,9 @@
 }
 .pe-social h2 {
   font-size: 1.15rem;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: rgba(0, 22, 64, 0.72);
 }
 .ongs {
   display: grid;

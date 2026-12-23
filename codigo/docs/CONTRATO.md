@@ -60,5 +60,16 @@ Projeto em JavaScript puro, concatenado por `python3 tools/build.py` em `dist/to
 
 ## Rolagem da trilha e convite dentro do Claude
 
+- Nada dentro de `.trilho` muda enquanto a página rola: nem classe, nem estilo, nem transição. O caminho é uma camada de uns 11 mil px, e no Safari cada mudança repinta tudo (a entrada dos cartões e os postes que acendiam seguravam a rolagem por até 0,7 s). A luz chega pronta e só cresce na volta de uma missão. Os seis cabeçalhos ficam prontos e só alternam. O teste `cursos: rolar não muda nada dentro do caminho` vigia isso.
 - O cenário é movido pelo navegador (`ScrollTimeline`); sem esse recurso, por `MUNDO.anda`. Céu e paisagem viram uma imagem opaca por folha, preparada com a página parada. Não ponha ali outra camada de tela cheia, desfoque ou transparência permanente: cada uma custa uma pintura da tela por quadro.
 - Dentro do Claude o convite mostra o guia do atalho (celular) ou do Claude para computador. Com `src/endereco.txt` preenchido, no celular ele leva ao endereço próprio, de onde o curso vira aplicativo.
+
+## Unidade futura aberta com energias
+
+- Preço único em `ECO.PRECO_UNIDADE` (150), o que duas ou três lições rendem. Uma unidade inteira rende de 155 a 480.
+- Fica em `DB.compras` como `mod-m4`. Abre a primeira lição; as outras seguem em ordem. O nível não baixa.
+
+## Cursos gratuitos
+
+- `src/cursos.js` guarda a lista, mostrada na aba Fontes (`#cursos`). Só entra curso com aula e comprovante gratuitos na página oficial. Ao revisar, abra cada link e atualize `CURSOS_EM`.
+- Ficaram fora, em dezembro de 2026: Generative AI for Everyone e Building AI (certificado pago), cinco cursos da Cognitive Class sem certificado, cursos do Google Skills (a página não diz que o selo é gratuito), e FGV, Santander, NVIDIA, Cisco, OpenAI Academy e Sebrae, que não deu para conferir. Da Enap, três cursos presos a produtos antigos (GPT-3, Bing Chat) e os programas sem inscrição aberta.

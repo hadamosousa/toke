@@ -149,10 +149,15 @@
   z-index: 4;
   top: 0;
   display: grid;
+  margin: 0 0 22px;
+}
+.face {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  margin: 0 0 22px;
   padding: 10px 12px 10px 18px;
   border-radius: 20px;
   color: #fff;
@@ -161,7 +166,6 @@
     inset 0 0 0 2px color-mix(in srgb, var(--ac) 60%, transparent),
     inset 0 -4px 0 rgba(0, 8, 32, 0.28),
     0 12px 28px rgba(0, 8, 32, 0.4);
-  transition: background-color 0.5s;
 }
 .uni.fixa::before {
   content: '';
@@ -171,16 +175,7 @@
   height: calc(56px + var(--st));
   background: linear-gradient(var(--topo) calc(var(--st) + 10px), rgba(0, 32, 91, 0));
 }
-.uni::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  box-shadow: inherit;
-}
-.uni span:first-child {
+.face div span {
   display: block;
   font: 700 0.76rem/1.25 var(--disp);
   color: color-mix(in srgb, var(--ac) 62%, #fff);
@@ -308,19 +303,17 @@
   color: #fff;
   text-wrap: pretty;
 }
+.mod > header .abre {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 8px;
+}
 .mod > header .ring {
   grid-row: auto;
 }
-.marco {
-  transition:
-    opacity 0.6s ease-out,
-    translate 0.8s cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-.mod > header.marco:not(.viu) {
-  opacity: 0;
-  translate: 0 46px;
-}
-/* luz de beira de estrada: acende quando a pessoa chega */
+/* Nada aqui muda de aparência durante a rolagem: o caminho é uma camada só, de uns 11 mil px,
+   e no Safari cada mudança dentro dela repinta tudo e segura o quadro por até 0,7 s */
+/* luz de beira de estrada */
 .poste {
   position: absolute;
   align-self: center;
@@ -336,13 +329,6 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #35507f;
-  box-shadow: inset 0 0 0 4px #0c1a42;
-  transition:
-    background-color 0.5s 0.25s,
-    box-shadow 0.7s 0.25s;
-}
-.poste.viu i {
   background: color-mix(in srgb, var(--ac) 60%, #fff);
   box-shadow:
     inset 0 0 0 4px #0c1a42,
@@ -1079,6 +1065,11 @@ button.pill:active {
   }
 }
 @media (min-width: 980px) {
+  /* em tela larga, o Safari repinta a página inteira a cada troca de unidade se os dois dividirem a mesma camada */
+  .uni,
+  .trilho {
+    will-change: transform;
+  }
   .mundo {
     left: 232px;
   }
@@ -1106,7 +1097,6 @@ button.pill:active {
 }
 @media (prefers-reduced-motion: reduce) {
   .linha path,
-  .marco,
   .node .k,
   .node:active .k,
   .bau:active .cx {

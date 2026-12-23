@@ -13,7 +13,7 @@ rd=lambda f,m='r':open(f,m,**({} if 'b' in m else {'encoding':'utf-8'})).read()
 def wr(f,t):
     with open(f,'w',encoding='utf-8',newline='\n') as x:x.write(t)
 b64=lambda f:base64.b64encode(rd(f,'rb')).decode()
-JS=['core','memoria','retratos','tres','bonecos','acessorios','bau','art','cenas','glossario','widgets','m1','m2','m3','m4','m5','m6','sources','resources','estudio','economia','plataforma','ongs','social','mundo','trilha','loja','app']
+JS=['core','memoria','retratos','tres','bonecos','acessorios','bau','art','cenas','glossario','widgets','m1','m2','m3','m4','m5','m6','sources','cursos','resources','estudio','economia','plataforma','ongs','social','mundo','trilha','loja','app']
 CSS=[f for f in ('style','movimento','plataforma','trilha','social') if os.path.exists(S+f+'.css')]
 T='Toke: aprenda IA do zero';CURTO='Toke';COR='#00205B'
 DESC='Curso interativo e gratuito de inteligência artificial em português: 29 lições práticas, prompts, skills e plugins prontos. Funciona sem internet.'

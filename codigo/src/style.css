@@ -3286,3 +3286,17 @@ details.deep summary > span { flex: none; }
     box-shadow: 0 10px 24px rgba(0, 13, 41, 0.45);
   }
 }
+
+/* Aba Fontes: as duas partes e a lista de cursos */
+.partes { margin-bottom: 16px; }
+.filtro { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0 12px; }
+.filtro .chip { font-size: 0.88rem; }
+.curso { grid-template-columns: minmax(0, 1fr); }
+.curso h3 { overflow-wrap: anywhere; }
+.curso .quem { color: var(--teal-l); font-size: 0.86rem; font-weight: 600; margin-top: 3px; }
+.curso small { display: block; margin-top: 5px; color: var(--soft); font-size: 0.84rem; }
+.curso > .btn { justify-self: start; }
+.curso .btn span { display: contents; }
+.curso .btn svg { width: 17px; height: 17px; }
+.autor { margin-top: 26px; }
+.autor a { color: var(--soft); padding: 12px 2px; }

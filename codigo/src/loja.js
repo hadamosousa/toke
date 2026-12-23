@@ -214,7 +214,7 @@ function loja() {
       };
       box.append(
         h('div.cab', h('h2', 'Loja'), bolsa),
-        h('p.note', 'Cada cartão resolvido, lição e avaliação rende energias. Gastar não baixa o seu nível.'),
+        h('p.note', 'Cada cartão resolvido, lição e avaliação rende energias. Gastar não baixa o seu nível. Elas também abrem uma unidade futura, na trilha.'),
         G3.pronto() ? '' : h('p.note', 'Este navegador não desenha em 3D: as peças ficam guardadas, mas não aparecem no personagem aqui.')
       );
       if (G3.pronto()) {

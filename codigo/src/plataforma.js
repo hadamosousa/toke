@@ -957,7 +957,7 @@ function iniciaPlataforma() {
   esperaConvite();
   /* Atalhos do ícone: segurar o ícone no Android, botão direito no computador */
   const vai = x => {
-    const n = x === 'continuar' ? ((parada() || {}).s || nextStep() || { id: 'trilha' }).id : x;
+    const n = x === 'continuar' ? ((parada() || {}).s || seguinte() || { id: 'trilha' }).id : x;
     if (DB.name && n) go(n);
   };
   if (location.hash === '#continuar') {

@@ -182,7 +182,7 @@ const MUNDO = (() => {
     raiz = h('div.mundo', { 'aria-hidden': 'true' });
     app.prepend(raiz);
     F = BIOMA.map((b, i) => {
-      const e = h('div.bio', { style: { background: b.ceu, visibility: 'hidden' } });
+      const e = h('div.bio', { style: { background: b.ceu, visibility: 'hidden', opacity: i ? 0 : 1 } });
       raiz.append(e);
       return { e, i, feito: false };
     });
@@ -240,23 +240,29 @@ const MUNDO = (() => {
   /* os mesmos valores do modo manual, entregues ao navegador como pontos ao longo da rolagem */
   const liga = f => {
     (f.anims || []).forEach(a => a.cancel());
-    f.fade = null;
     f.anims = [];
-    if (!nativo() || !marcos[f.i] || rolavel < 1) return;
+    if (!nativo() || !marcos[f.i] || rolavel < 1) return esmaece(f);
     const tl = new ScrollTimeline({ source: main, axis: 'block' }),
       vai = (e, ys, val) => {
         const l = [0, ...ys.filter(y => y > 0 && y < rolavel), rolavel];
-        const an = e.animate(l.map(y => ({ offset: y / rolavel, ...val(y) })), { timeline: tl, fill: 'both', easing: 'linear' });
-        f.anims.push(an);
-        return an;
+        f.anims.push(e.animate(l.map(y => ({ offset: y / rolavel, ...val(y) })), { timeline: tl, fill: 'both', easing: 'linear' }));
       },
-      a = marcos[f.i].ini - T() / 2,
       c = passo(f, 0);
-    /* transparência custa uma passada a mais por quadro: só existe perto da troca de cenário */
-    if (f.i && f.troca) f.fade = vai(f.e, [...Array(9).keys()].map(k => a + (T() * k) / 8), y => ({ opacity: opaca(f.i, y) }));
+    f.troca && esmaece(f);
     if (!f.feito) return;
     vai(f.longe, [c - vh * 1.2, c + vh * 1.2], y => ({ transform: pLonge(f, y) }));
     vai(f.meio, [], y => ({ transform: pMeio(f, y) }));
+  };
+  /* A troca de cenário. Transparência custa uma passada a mais por quadro, então a animação só existe perto dela.
+     Uma animação recém-criada leva um quadro para valer: por isso o estilo da folha já traz o valor certo (ver anda),
+     e só a transparência entra e sai durante a rolagem. O deslocamento nunca é refeito com a página andando */
+  const esmaece = f => {
+    f.fade && f.fade.cancel();
+    f.fade = null;
+    if (!f.i || !f.troca || !nativo() || !marcos[f.i] || rolavel < 1) return;
+    const a = marcos[f.i].ini - T() / 2,
+      l = [0, ...[...Array(9).keys()].map(k => a + (T() * k) / 8).filter(y => y > 0 && y < rolavel), rolavel];
+    f.fade = f.e.animate(l.map(y => ({ offset: y / rolavel, opacity: opaca(f.i, y) })), { timeline: new ScrollTimeline({ source: main, axis: 'block' }), fill: 'both', easing: 'linear' });
   };
   /* desenha a folha na primeira vez que ela vai aparecer */
   const faz = f => {
@@ -309,6 +315,8 @@ const MUNDO = (() => {
         raiz.classList.remove('rolando');
       }, 180);
       F.forEach((f, i) => {
+        /* valores de base, certos desde antes de a folha aparecer */
+        f.e.style.opacity = opaca(i, y).toFixed(3);
         const v = opaca(i, y + folga) > 0.002 && !(i < F.length - 1 && opaca(i + 1, y - folga) > 0.998);
         if (v !== f.v) {
           f.v = v;
@@ -317,18 +325,14 @@ const MUNDO = (() => {
         }
         if (!v) return;
         faz(f);
-        if (nat) {
-          const a = marcos[i].ini - T() / 2,
-            troca = !!i && y > a - vh && y < a + T() + vh * 0.5;
-          if (troca !== !!f.troca) {
-            f.troca = troca;
-            liga(f);
-          }
-          return;
-        }
-        f.e.style.opacity = opaca(i, y);
         f.longe.style.transform = quieto ? '' : pLonge(f, y);
         f.meio.style.transform = quieto ? '' : pMeio(f, y);
+        const a = marcos[i].ini - T() / 2,
+          troca = nat && !!i && y > a - vh && y < a + T() + vh * 0.5;
+        if (troca !== !!f.troca) {
+          f.troca = troca;
+          esmaece(f);
+        }
       });
     },
     mostra(v) {
