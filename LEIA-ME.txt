@@ -1,0 +1,45 @@
+TOKE: APRENDA IA DO ZERO
+Curso interativo de inteligência artificial, em português
+
+O QUE HÁ AQUI
+- toke.html: o curso inteiro em um arquivo. No computador, abra com dois cliques. Funciona sem internet.
+- toke-pwa.zip: a versão que se instala no celular e no computador. Precisa de um endereço https, e criar um é grátis.
+
+CRIAR O ENDEREÇO, CAMINHO MAIS CURTO (NETLIFY DROP)
+Use um computador. Leva uns dez minutos, uma vez só.
+1. Extraia o zip. No Mac, dois cliques. No Windows, botão direito e Extrair tudo.
+2. Entre em https://app.netlify.com/drop e crie a conta gratuita. Sem conta, o endereço pede senha e sai do ar em uma hora.
+3. Arraste para a página a pasta extraída, a que tem o arquivo index.html dentro.
+4. Copie o endereço https que aparecer. É ele que você abre no celular e manda para outras pessoas.
+5. Abra o endereço em uma janela anônima. Se pedir senha, o projeto está privado: procure a opção de visibilidade nas configurações dele.
+Para trocar por uma versão nova: abra o mesmo projeto na Netlify, entre em Deploys e arraste a pasta nova. O endereço continua igual e ninguém perde o progresso.
+
+CRIAR O ENDEREÇO NO GITHUB PAGES
+1. Em github.com, crie um repositório público (New repository, opção Public).
+2. Na página dele, clique em "uploading an existing file" e arraste o CONTEÚDO da pasta extraída, com as subpastas icons e telas. O index.html precisa ficar na raiz, sem outra pasta em volta.
+3. Clique em Commit changes.
+4. Abra Settings, depois Pages. Em Branch, escolha main e / (root) e clique em Save.
+5. Espere uns dois minutos e recarregue a página. O endereço https aparece no alto.
+Para atualizar: Add file, Upload files, com os arquivos novos por cima dos antigos.
+
+INSTALAR, COM O ENDEREÇO ABERTO
+O próprio curso mostra o caminho do seu aparelho em Perfil, Instalar no aparelho. Em resumo:
+- iPhone e iPad (Safari): Compartilhar, depois Adicionar à Tela de Início.
+  O curso também mostra um convite com o passo a passo, no celular e no computador.
+- Android (Chrome): três pontos, Adicionar à tela inicial, Instalar.
+- Mac (Safari): menu Arquivo, Adicionar ao Dock.
+- Windows e Mac (Edge ou Chrome): ícone de instalar no fim da barra de endereço.
+Abra uma vez com internet. Depois disso, o curso funciona sem ela. Quando houver versão nova, aparece um aviso com o botão Atualizar.
+
+O QUE NÃO FUNCIONA
+- No iPhone, o arquivo .html baixado abre sem interação no aplicativo Arquivos. Lá, use o endereço https.
+- O arquivo .html sozinho não vira aplicativo. Quem instala é a pasta, publicada em um endereço.
+- No iPhone, o aplicativo instalado não enxerga o progresso feito no Safari. Leve com o código em Perfil, Levar para outro aparelho.
+
+SEUS DADOS
+Nome, avatar e progresso ficam no navegador de cada pessoa. O endereço publicado não recebe nada disso.
+
+PARA EDITAR
+O código está em toke-codigo.zip (pastas src e tools). Depois de editar, rode: python3 tools/build.py
+
+Curso independente, sem vínculo com as instituições citadas.

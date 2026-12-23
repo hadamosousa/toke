@@ -1,0 +1,187 @@
+/* Anúncio social: o card das ONGs, o pé da trilha e a página com todas */
+.ong {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  width: 100%;
+  padding: 16px;
+  border-radius: 22px;
+  background: #0b3472;
+  text-align: left;
+}
+.ong > p {
+  color: #dfe9fa;
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+.ong small {
+  color: var(--soft);
+  font-size: 0.8rem;
+}
+.ong > .btn {
+  align-self: end;
+  justify-self: start;
+}
+.ong .btn span {
+  display: contents;
+}
+.ong .btn svg {
+  width: 17px;
+  height: 17px;
+}
+.ong .row {
+  gap: 6px;
+}
+.ong .quem {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.ong .quem > div {
+  display: grid;
+  gap: 3px;
+}
+.ong .quem b,
+.ong .quem h3 {
+  font: 700 1.05rem/1.2 var(--disp);
+}
+.foto {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  font: 800 1.2rem/1 var(--disp);
+}
+.cidade {
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+.causa {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+.causa span {
+  display: contents;
+}
+.causa svg {
+  width: 14px;
+  height: 14px;
+  color: var(--teal-l);
+}
+.causa.animal svg {
+  color: var(--yellow);
+}
+/* o selo parece um rótulo, mas a área de toque tem 44 px */
+.selo {
+  justify-self: end;
+  min-height: 44px;
+  margin: -16px -4px -18px 0;
+  padding: 0 4px;
+  color: var(--soft);
+  font-size: 0.8rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.fin .ong {
+  max-width: 440px;
+  margin-top: 8px;
+}
+.ong.vez {
+  animation: ong 0.35s ease-out;
+}
+@keyframes ong {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ong.vez {
+    animation: none;
+  }
+}
+.ong-fim {
+  text-align: center;
+  outline: 0;
+}
+.pe-social {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: 440px;
+  margin: 44px auto 0;
+  text-align: center;
+}
+.pe-social h2 {
+  font-size: 1.15rem;
+}
+.ongs {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+.roda-ongs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.roda-ongs .foto {
+  width: clamp(54px, 18vw, 92px);
+  height: clamp(54px, 18vw, 92px);
+  margin: 0 -5px;
+  border: 4px solid var(--navy2);
+}
+.roda-ongs .foto:nth-child(even) {
+  translate: 0 -26px;
+}
+.roda-ongs .foto:nth-child(3) {
+  scale: 1.25;
+  z-index: 1;
+}
+@media (min-width: 980px) {
+  main > .wrap.inic {
+    max-width: 1080px;
+  }
+}
+.ong .btn span {
+  color: inherit;
+}
+.ong .row > .btn {
+  padding-inline: 12px;
+  font-size: 0.88rem;
+}
+.ong .row > .ghost {
+  padding-inline: 8px;
+}
+.ongs .ong {
+  grid-template-rows: auto auto 1fr auto;
+}
+.pe-social > .ghost {
+  background: rgba(0, 22, 64, 0.72);
+  color: #fff;
+}
+.view .art:has(> .roda-ongs) {
+  min-height: 150px;
+}
+@media (min-width: 980px) {
+  .view .art:has(> .roda-ongs) {
+    min-height: 300px;
+  }
+}
+.vao {
+  display: block;
+  height: 0.7em;
+}
+.ong a.btn svg,
+.wide .ong a.btn svg {
+  color: var(--piece-ink) !important;
+}

@@ -1,0 +1,126 @@
+{
+  "id": "por-dentro-da-ia",
+  "name": "Toke: aprenda IA do zero",
+  "short_name": "Toke",
+  "description": "Curso interativo e gratuito de inteligência artificial em português: 29 lições práticas, prompts, skills e plugins prontos. Funciona sem internet.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#00205B",
+  "theme_color": "#00205B",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continuar a trilha",
+      "short_name": "Continuar",
+      "url": "./#continuar",
+      "icons": [
+        {
+          "src": "icons/atalho-continuar.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Central de Recursos",
+      "short_name": "Recursos",
+      "url": "./#recursos",
+      "icons": [
+        {
+          "src": "icons/atalho-recursos.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Meu progresso",
+      "short_name": "Progresso",
+      "url": "./#perfil",
+      "icons": [
+        {
+          "src": "icons/atalho-perfil.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "telas/estreita-1.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "A trilha com as 29 lições"
+    },
+    {
+      "src": "telas/estreita-2.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Um cartão de lição, que se resolve mexendo"
+    },
+    {
+      "src": "telas/estreita-3.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Prompts, skills e plugins para copiar"
+    },
+    {
+      "src": "telas/larga-1.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "A trilha no computador"
+    },
+    {
+      "src": "telas/larga-2.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Uma lição no computador"
+    }
+  ]
+}

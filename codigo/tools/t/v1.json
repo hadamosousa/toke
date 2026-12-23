@@ -1,0 +1,349 @@
+{
+ "modulos": [
+  {
+   "id": "m1",
+   "t": "Entendendo a IA do zero",
+   "quiz": [
+    "gaps",
+    "vf"
+   ]
+  },
+  {
+   "id": "m2",
+   "t": "Usar na prática e escolher bem",
+   "quiz": [
+    "hunt",
+    "order"
+   ]
+  },
+  {
+   "id": "m3",
+   "t": "Imagens, vídeos e áudio com IA",
+   "quiz": [
+    "pairs"
+   ]
+  },
+  {
+   "id": "m4",
+   "t": "Segurança e bom senso",
+   "quiz": [
+    "mcq"
+   ]
+  },
+  {
+   "id": "m5",
+   "t": "Mergulho no Claude",
+   "quiz": [
+    "sort",
+    "mcq"
+   ]
+  },
+  {
+   "id": "m6",
+   "t": "Bônus, curadoria e próximos passos",
+   "quiz": [
+    "mcq",
+    "order"
+   ]
+  }
+ ],
+ "licoes": [
+  [
+   "m1-oque",
+   3,
+   "O que é a IA?"
+  ],
+  [
+   "m1-surgiu",
+   3,
+   "Como surgiu?"
+  ],
+  [
+   "m1-funciona",
+   3,
+   "Como funciona e o que pode fazer por você?"
+  ],
+  [
+   "m1-tokens",
+   3,
+   "O que são tokens?"
+  ],
+  [
+   "m1-contexto",
+   3,
+   "O que é contexto?"
+  ],
+  [
+   "m1-modelos",
+   3,
+   "O que são os modelos de IA e qual a diferença entre eles?"
+  ],
+  [
+   "m1-esforco",
+   3,
+   "O que é esforço? (reasoning effort)"
+  ],
+  [
+   "m2-usar",
+   3,
+   "Como usar a IA?"
+  ],
+  [
+   "m2-escrever",
+   4,
+   "Como escrever e o que não escrever?"
+  ],
+  [
+   "m2-iteracao",
+   3,
+   "Iteração: o poder de pedir de novo e corrigir"
+  ],
+  [
+   "m2-ferramentas",
+   3,
+   "Quais as principais ferramentas de IA que existem?"
+  ],
+  [
+   "m2-diferenca",
+   3,
+   "Qual a diferença prática entre elas?"
+  ],
+  [
+   "m2-sobressai",
+   3,
+   "Onde cada uma se sobressai?"
+  ],
+  [
+   "m2-gratis",
+   3,
+   "Qual ferramenta usar sem pagar nada (por função)"
+  ],
+  [
+   "m3-imagens",
+   3,
+   "Qual IA gera as melhores imagens?"
+  ],
+  [
+   "m3-editar",
+   3,
+   "Como editar imagens com precisão usando IA"
+  ],
+  [
+   "m3-videos",
+   3,
+   "Qual IA gera os melhores vídeos?"
+  ],
+  [
+   "m3-longos",
+   3,
+   "Como criar vídeos longos com IA"
+  ],
+  [
+   "m3-audio",
+   3,
+   "Áudio e transcrição: do áudio bagunçado ao texto pronto"
+  ],
+  [
+   "m4-alucina",
+   4,
+   "Alucinações e verificação: quando NÃO confiar na IA"
+  ],
+  [
+   "m4-privado",
+   3,
+   "Privacidade: o que nunca colar na IA"
+  ],
+  [
+   "m5-code",
+   3,
+   "Claude vs. Claude Code"
+  ],
+  [
+   "m5-plugins",
+   3,
+   "Melhores plugins do Claude"
+  ],
+  [
+   "m5-skills",
+   3,
+   "Melhores Skills do Claude (bônus)"
+  ],
+  [
+   "m6-gemini",
+   3,
+   "Como ter 12 meses de Gemini Plus gratuito (dica temporária)"
+  ],
+  [
+   "m6-cursos",
+   3,
+   "Cursos gratuitos sobre IA com certificados"
+  ],
+  [
+   "m6-medicina",
+   3,
+   "Melhores perfis sobre IA e medicina"
+  ],
+  [
+   "m6-desafio",
+   3,
+   "Mini-desafio prático de 5 minutos para começar hoje"
+  ],
+  [
+   "m6-mural",
+   3,
+   "Mural de inspiração: as coisas mais incríveis que a IA está fazendo"
+  ]
+ ],
+ "recursos": [
+  "tutor-lacunas",
+  "explica-tres-niveis",
+  "simulado-comentado",
+  "projeto-7-dias",
+  "semana-sob-controle",
+  "decisao-dificil",
+  "video-curto",
+  "uma-ideia-sete-formatos",
+  "diretor-de-imagem",
+  "storyboard-video-longo",
+  "audio-para-texto",
+  "revisor-implacavel",
+  "caca-alucinacao",
+  "melhorador-de-prompts",
+  "criador-de-skills",
+  "ata-de-reuniao",
+  "estudo-espacado",
+  "texto-claro",
+  "minha-voz",
+  "leitor-critico",
+  "anonimizador",
+  "primeira-conexao",
+  "documentos-office",
+  "fabrica-de-skills",
+  "versoes-organizadas",
+  "olhos-no-navegador",
+  "documentacao-em-dia"
+ ],
+ "fontes": {
+  "m1-funciona": [
+   "https://www.anthropic.com/claude",
+   "https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed"
+  ],
+  "m1-surgiu": [
+   "https://news.mit.edu/2023/explained-generative-ai-1109",
+   "https://arxiv.org/abs/1706.03762"
+  ],
+  "m1-oque": [
+   "https://cloud.google.com/learn/what-is-artificial-intelligence",
+   "https://aiindex.stanford.edu/"
+  ],
+  "m1-contexto": [
+   "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "https://ai.google.dev/gemini-api/docs/long-context"
+  ],
+  "m1-esforco": [
+   "https://platform.openai.com/docs/guides/reasoning",
+   "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking"
+  ],
+  "m1-modelos": [
+   "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+   "https://ai.google.dev/gemini-api/docs/models"
+  ],
+  "m1-tokens": [
+   "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+   "https://docs.anthropic.com/en/docs/build-with-claude/token-counting"
+  ],
+  "m2-escrever": [
+   "https://platform.openai.com/docs/guides/prompt-engineering",
+   "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"
+  ],
+  "m2-usar": [
+   "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+   "https://workspace.google.com/learning/content/gemini-prompt-guide"
+  ],
+  "m2-iteracao": [
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags"
+  ],
+  "m2-sobressai": [
+   "https://sloanreview.mit.edu/tag/artificial-intelligence/",
+   "https://mitsloan.mit.edu/ideas-made-to-matter/how-to-get-most-out-generative-ai"
+  ],
+  "m2-ferramentas": [
+   "https://ai.google/",
+   "https://openai.com/chatgpt/overview/"
+  ],
+  "m2-diferenca": [
+   "https://workspace.google.com/solutions/ai/",
+   "https://www.anthropic.com/claude"
+  ],
+  "m2-gratis": [
+   "https://notebooklm.google/",
+   "https://www.perplexity.ai/hub/faq/what-is-perplexity"
+  ],
+  "m3-audio": [
+   "https://openai.com/index/whisper/",
+   "https://notebooklm.google/"
+  ],
+  "m3-longos": [
+   "https://openai.com/sora/",
+   "https://deepmind.google/technologies/veo/"
+  ],
+  "m3-editar": [
+   "https://ai.google.dev/gemini-api/docs/image-generation",
+   "https://www.adobe.com/products/firefly.html"
+  ],
+  "m3-imagens": [
+   "https://deepmind.google/technologies/imagen-3/",
+   "https://openai.com/index/dall-e-3/"
+  ],
+  "m3-videos": [
+   "https://deepmind.google/technologies/veo/",
+   "https://runwayml.com/research/introducing-gen-3-alpha"
+  ],
+  "m4-alucina": [
+   "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  ],
+  "m4-privado": [
+   "https://openai.com/enterprise-privacy/",
+   "https://privacy.anthropic.com/"
+  ],
+  "m5-code": [
+   "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview",
+   "https://www.anthropic.com/engineering/claude-code-best-practices"
+  ],
+  "m5-plugins": [
+   "https://www.anthropic.com/news/model-context-protocol",
+   "https://modelcontextprotocol.io/introduction"
+  ],
+  "m5-skills": [
+   "https://docs.anthropic.com/en/prompt-library/library",
+   "https://support.anthropic.com/en/articles/9517075-what-are-projects"
+  ],
+  "m6-gemini": [
+   "https://one.google.com/about/plans",
+   "https://gemini.google/students/"
+  ],
+  "m6-cursos": [
+   "https://www.cloudskillsboost.google/course_templates/536",
+   "https://www.deeplearning.ai/courses/generative-ai-for-everyone/"
+  ],
+  "m6-medicina": [
+   "https://www.nature.com/subjects/artificial-intelligence/nm",
+   "https://ai.nejm.org/"
+  ],
+  "m6-desafio": [
+   "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+   "https://academy.openai.com/"
+  ],
+  "m6-mural": [
+   "https://www.technologyreview.com/topic/artificial-intelligence/",
+   "https://deepmind.google/science/alphafold/"
+  ]
+ },
+ "salvos": {
+  "meio": "{\"name\":\"Dona Lúcia\",\"av\":5,\"seen\":true,\"done\":{\"m1-oque\":\"2026-12-23\"},\"cards\":{\"m1-oque\":[0,1,2],\"m1-surgiu\":[0,1]},\"quiz\":{},\"xp\":80,\"days\":[\"2026-12-23\"],\"sound\":true,\"copied\":[],\"idea\":\"\",\"missions\":0,\"best\":1}",
+  "falta_concluir": "{\"name\":\"Dona Lúcia\",\"av\":5,\"seen\":true,\"done\":{\"m1-oque\":\"2026-12-23\"},\"cards\":{\"m1-oque\":[0,1,2],\"m1-surgiu\":[0,1,2]},\"quiz\":{},\"xp\":90,\"days\":[\"2026-12-23\"],\"sound\":true,\"copied\":[],\"idea\":\"\",\"missions\":0,\"best\":1}",
+  "completo": "{\"name\":\"Dona Lúcia\",\"av\":5,\"seen\":true,\"done\":{\"m1-oque\":\"2026-12-23\",\"m1-surgiu\":\"2026-12-23\",\"m1-funciona\":\"2026-12-23\",\"m1-tokens\":\"2026-12-23\",\"m1-contexto\":\"2026-12-23\",\"m1-modelos\":\"2026-12-23\",\"m1-esforco\":\"2026-12-23\",\"m2-usar\":\"2026-12-23\",\"m2-escrever\":\"2026-12-23\",\"m2-iteracao\":\"2026-12-23\",\"m2-ferramentas\":\"2026-12-23\",\"m2-diferenca\":\"2026-12-23\",\"m2-sobressai\":\"2026-12-23\",\"m2-gratis\":\"2026-12-23\",\"m3-imagens\":\"2026-12-23\",\"m3-editar\":\"2026-12-23\",\"m3-videos\":\"2026-12-23\",\"m3-longos\":\"2026-12-23\",\"m3-audio\":\"2026-12-23\",\"m4-alucina\":\"2026-12-23\",\"m4-privado\":\"2026-12-23\",\"m5-code\":\"2026-12-23\",\"m5-plugins\":\"2026-12-23\",\"m5-skills\":\"2026-12-23\",\"m6-gemini\":\"2026-12-23\",\"m6-cursos\":\"2026-12-23\",\"m6-medicina\":\"2026-12-23\",\"m6-desafio\":\"2026-12-23\",\"m6-mural\":\"2026-12-23\"},\"cards\":{\"m1-oque\":[0,1,2],\"m1-surgiu\":[0,1,2],\"m1-funciona\":[0,1,2],\"m1-tokens\":[0,1,2],\"m1-contexto\":[0,1,2],\"m1-modelos\":[0,1,2],\"m1-esforco\":[0,1,2],\"m2-usar\":[0,1,2],\"m2-escrever\":[0,1,2,3],\"m2-iteracao\":[0,1,2],\"m2-ferramentas\":[0,1,2],\"m2-diferenca\":[0,1,2],\"m2-sobressai\":[0,1,2],\"m2-gratis\":[0,1,2],\"m3-imagens\":[0,1,2],\"m3-editar\":[0,1,2],\"m3-videos\":[0,1,2],\"m3-longos\":[0,1,2],\"m3-audio\":[0,1,2],\"m4-alucina\":[0,1,2,3],\"m4-privado\":[0,1,2],\"m5-code\":[0,1,2],\"m5-plugins\":[0,1,2],\"m5-skills\":[0,1,2],\"m6-gemini\":[0,1,2],\"m6-cursos\":[0,1,2],\"m6-medicina\":[0,1,2],\"m6-desafio\":[0,1,2],\"m6-mural\":[0,1,2]},\"quiz\":{\"m1\":{\"best\":0,\"on\":\"2026-12-23\"},\"m2\":{\"best\":3,\"on\":\"2026-12-23\"},\"m3\":{\"best\":0,\"on\":\"2026-12-23\"},\"m4\":{\"best\":0,\"on\":\"2026-12-23\"},\"m5\":{\"best\":0,\"on\":\"2026-12-23\"},\"m6\":{\"best\":0,\"on\":\"2026-12-23\"}},\"xp\":2015,\"days\":[\"2026-12-23\"],\"sound\":true,\"copied\":[\"tutor-lacunas\",\"explica-tres-niveis\",\"simulado-comentado\",\"projeto-7-dias\"],\"idea\":\"Organizar os documentos da associação do bairro\",\"missions\":0,\"best\":1,\"kit\":[\"Gemini\",\"Projetos do Claude\",\"Busca do assistente\",\"Adobe Firefly\",\"Whisper\"],\"mission\":\"Aja como um professor paciente. Quero ajuda com o tema que estou estudando: [escreva aqui em uma frase].\\n\\nAntes de responder, faça até 2 perguntas se faltar algo importante. Depois, monte um plano de 3 passos para hoje.\\n\\nFormato: uma lista numerada, com tempo estimado por passo. Se não tiver certeza de algum fato, diga.\"}"
+ }
+}

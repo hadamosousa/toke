@@ -1,0 +1,250 @@
+/* Plataforma: instalação, código QR, aviso de versão, abertura e áreas seguras */
+.boot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.boot svg {
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 14px 34px rgba(0, 8, 32, 0.45));
+}
+.pl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.pl .group {
+  margin-bottom: 0;
+}
+.pl .group > summary {
+  justify-content: flex-start;
+}
+.pl .group > summary span {
+  margin-left: auto;
+}
+.pl .group > summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -5px 4px 0 6px;
+  border: solid var(--soft);
+  border-width: 0 2.5px 2.5px 0;
+  border-radius: 1px;
+  rotate: 45deg;
+  transition: rotate 0.2s;
+}
+.pl .group[open] > summary::after {
+  rotate: 225deg;
+  margin-top: 5px;
+}
+.pl .group .in {
+  padding: 2px 16px 18px;
+  gap: 14px;
+}
+.pl .group p {
+  color: var(--soft);
+}
+.pl-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--panel2);
+}
+.pl-main > .btn,
+.pl-baixa > .btn {
+  justify-self: start;
+}
+.pl-hd {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.pl-hd > span {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--teal);
+  color: #00173f;
+}
+.pl-hd > span svg {
+  width: 26px;
+  height: 26px;
+}
+.pl-hd h3 {
+  font-size: 1.12rem;
+  margin: 2px 0 5px;
+}
+.pl-hd p {
+  color: var(--soft);
+}
+.pl-tit {
+  font-size: 0.95rem;
+  color: var(--soft);
+  margin: 12px 2px 0;
+}
+.pl-tit:last-child {
+  display: none;
+}
+.pl-baixa {
+  display: grid;
+  gap: 10px;
+}
+.pl-cel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.pl-cel > div {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.pl-qr {
+  width: 156px;
+  height: 156px;
+}
+.pl-end {
+  font-weight: 700;
+  color: var(--ink) !important;
+  overflow-wrap: anywhere;
+}
+.pl-nova {
+  position: fixed;
+  z-index: 55;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(92px + var(--sb));
+  width: max-content;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 7px 11px 18px;
+  border-radius: 20px;
+  background: #0b2f73;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 36px rgba(0, 8, 32, 0.5);
+  font: 700 0.95rem/1.25 var(--disp);
+  animation: pl-sobe 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+@keyframes pl-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+/* Convite para instalar: um cartão que não bloqueia a trilha */
+.pl-conv {
+  position: fixed;
+  z-index: 35;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(92px + var(--sb));
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100% - 110px - var(--st) - var(--sb));
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 26px;
+  background: #0b3a8a;
+  box-shadow:
+    inset 0 0 0 2px rgba(61, 243, 213, 0.5),
+    0 22px 60px rgba(0, 6, 30, 0.65);
+  animation: pl-sobe 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.pl-conv .hd {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.pl-conv .hd svg {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 8, 32, 0.45);
+}
+.pl-conv h2 {
+  font-size: 1.16rem;
+  margin-bottom: 4px;
+}
+.pl-conv .hd p {
+  color: #dbe6f9;
+  line-height: 1.4;
+}
+.pl-conv .row {
+  align-items: center;
+  gap: 10px;
+}
+.pl-conv .btn.go {
+  flex: 1;
+}
+.pl-guia {
+  display: grid;
+  gap: 10px;
+}
+.pl-guia li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  line-height: 1.35;
+}
+.pl-guia li > span {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #1862bc;
+}
+.pl-guia svg {
+  width: 25px;
+  height: 25px;
+}
+/* Durante uma lição o aviso espera */
+.lesson ~ .pl-conv,
+.onb ~ .pl-conv,
+body:has(> .lesson, > .onb) .pl-conv,
+.lesson ~ .pl-nova,
+.onb ~ .pl-nova,
+body:has(> .lesson, > .onb) .pl-nova {
+  display: none;
+}
+@media (max-width: 420px) {
+  .pl-cel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 980px) {
+  .pl-nova {
+    bottom: 24px;
+  }
+  .pl-conv {
+    left: auto;
+    right: 28px;
+    translate: 0 0;
+    bottom: 28px;
+  }
+  /* Janela larga em iPad: a barra de status fica sobre a página */
+  main {
+    padding-top: max(28px, calc(var(--st) + 14px));
+    padding-right: calc(32px + var(--sr));
+    padding-bottom: calc(60px + var(--sb));
+  }
+  nav.tabs {
+    padding-top: max(24px, calc(var(--st) + 12px));
+    padding-left: calc(14px + var(--sl));
+  }
+}
